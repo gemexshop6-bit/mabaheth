@@ -263,4 +263,30 @@ button:disabled{opacity:1;cursor:default}
 /* الهوم عمود واحد في كل المقاسات (ديسكتوب وتابلت وأفقي) */
 #app>.home{flex-direction:column;align-items:center}
 @media (min-width:700px){#app.hm>.home{margin:24px auto}}
+/* الهوم على شاشة واحدة من غير سحب (موبايل) */
+@media (max-width:600px){
+#app>.home .panel .row .btn:not(.t):not(.y){flex:1 1 calc(50% - 6px)}
+#app>.home .panel>.inp{width:100%;box-sizing:border-box;text-align:right}
+#app>.home .panel .row .inp{flex:1 1 52%}
+#app>.home .panel .row .btn.t{flex:1 1 40%}
+#app:has(>.home){overflow-y:auto;overflow-x:hidden}
+#app>.home{gap:6px;padding:4px 10px 78px;min-height:100%;justify-content:center;box-sizing:border-box;margin:0 auto}
+#app>.home .logo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 10px;margin:0}
+#app>.home .logo .big{font-size:34px;line-height:1}
+#app>.home .logo h1{font-size:30px;line-height:1.1}
+#app>.home .logo p{flex:0 0 100%;font-size:12px;margin:2px auto 0;line-height:1.35;max-width:340px}
+#app>.home .promo{display:none}
+#app>.home .panel{padding:8px 10px;gap:6px;border-width:3px;border-radius:18px}
+#app>.home .panel .row{margin:0;gap:6px}
+#app>.home .panel .inp{padding:8px 12px;font-size:15px}
+#app>.home .panel .btn{padding:8px 10px;font-size:14px}
+#app>.home .pchip{margin:0;padding:5px 8px}
+#app>.home .dcc{margin:2px 0 0;padding:7px 10px}
+#app>.home .rl:empty,#app>.home #rl:empty{display:none}
+#app>.home .snc2{margin:0 auto;padding:7px 10px}
+#app>.home .snc2.upd{display:none}
+#app>.home .cont{margin:2px auto 0;font-size:11.5px}
+#app>.home .dev{margin:0 auto;font-size:11px}
+}
+@media (max-width:600px) and (min-height:800px){#app>.home .promo{display:grid;margin:0 auto;width:min(300px,86vw)}}
 </style></head><body><div id="app"></div><div id="toast"></div><script>try{document.documentElement.dataset.theme=localStorage.mbTheme||'light'}catch(e){}</script><script src="/game.js"></script></body></html>
