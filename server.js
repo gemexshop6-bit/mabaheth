@@ -279,11 +279,11 @@ function state(room, p) {
     ln: room.logn || 0, chat: room.chat.slice(-60), log: room.log.slice(-40), q: qsOf(cat).map((x, i) => ({ i, t: x.t }))
   };
   o.sdiff = Math.max(1, Math.min(3, +room.sdiff || 2));
-  if (room.game === 'snake' && room.sn) o.sn = { pos: room.sn.pos, order: room.sn.order, turn: room.sn.order[room.sn.turn] || null, dice: room.sn.dice, seq: room.sn.seq, win: room.sn.win, diff: room.sn.diff, left: room.sn.win ? 0 : Math.max(0, Math.round(((room.sn.turnAt || T()) + SNTURN - T()) / 1000)), log: room.sn.log.slice(-6) };
+  if (room.game === 'xo' && room.xo) o.xo = { b: room.xo.b, order: room.xo.order, turn: room.xo.turn, win: room.xo.win, line: room.xo.line, seq: room.xo.seq, diff: room.xo.diff, log: room.xo.log.slice(-5) };
   if (room.game === 'spy' && room.sp && room.phase[0] === 's') o.sp = spyView(room, p);
   if (room.game === 'duel' && room.du && room.phase[0] === 'd') { o.du = duelView(room, p); o.dcat = room.dcat }
   o.dcat = room.dcat; o.dT = room.dT;
-  if (room.phase !== 'lobby' && room.game !== 'snake') {
+  if (room.phase !== 'lobby' && room.game !== 'xo') {
     o.seats = room.seats.map(sd => {
       const it = itemOf(room, sd), me = sd.id === p.id, show = !me || sd.done || res;
       const candN = me && !room.players[sd.id].bot ? catItems(room, sd) : undefined;
@@ -421,7 +421,6 @@ setInterval(() => {
         else if (now >= room.turnEnd) { lg(room, '⌛ ' + pl.name + ' الوقت خلص عليه'); nextTurn(room) }
         else if (!pl.ws) nextTurn(room);
         else if (Math.floor(now / 1000) !== room.lastB) { room.lastB = Math.floor(now / 1000); bcast(room) }
-      } else if (room.phase === 'snake') { snTick(room, now)
       } else if (room.phase[0] === 's') { spyTick(room, now)
       } else if (room.phase[0] === 'd') { duelTick(room, now)
       } else if (room.phase === 'break' && Math.floor(now / 1000) !== room.lastB) { room.lastB = Math.floor(now / 1000) }
@@ -429,59 +428,65 @@ setInterval(() => {
   }
 }, 400);
 
-/* ================= السلم والتعبان ================= */
-const SNL = { 1: 38, 4: 14, 9: 31, 21: 42, 28: 84, 36: 44, 51: 67, 71: 91, 80: 100 };
-const SNS = { 16: 6, 47: 26, 49: 11, 56: 53, 62: 19, 64: 60, 87: 24, 93: 73, 95: 75, 98: 78 };
-function snLog(room, t) { if (!room.sn) return; room.sn.log.push(t); if (room.sn.log.length > 10) room.sn.log.shift() }
-function snStart(room) {
-  room.phase = 'snake'; room.seats = []; room.pend = null; room.bs = {};
-  const ps = Object.values(room.players);
-  room.sn = { pos: {}, order: ps.map(p => p.id), turn: 0, dice: 0, seq: 0, win: null, log: [], turnAt: T(), diff: Math.max(1, Math.min(3, +room.sdiff || 2)) };
-  ps.forEach(p => { room.sn.pos[p.id] = 0; p.ready = false; p.score = 0 });
-  snLog(room, 'السلم والتعبان — يلا نبدأ!');
-  bcast(room); snBot(room);
+/* ================= إكس أو ================= */
+const XOL = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+function xoLine(b) { for (const L of XOL) { const a = L[0], c = L[1], d = L[2]; if (b[a] && b[a] === b[c] && b[a] === b[d]) return L } return null }
+function xoLog(room, t) { if (!room.xo) return; room.xo.log.push(t); if (room.xo.log.length > 8) room.xo.log.shift() }
+function xoStart(room) {
+  room.phase = 'xo'; room.seats = []; room.pend = null; room.bs = {};
+  const ps = Object.values(room.players).slice(0, 2);
+  room.xo = { b: ['', '', '', '', '', '', '', '', ''], order: ps.map(p => p.id), turn: 0, win: null, line: [], seq: 0, log: [], diff: Math.max(1, Math.min(3, +room.sdiff || 2)) };
+  ps.forEach(p => { p.ready = false; p.score = 0 });
+  xoLog(room, 'إكس أو — يلا نبدأ!');
+  bcast(room); xoBot(room);
 }
-function snDice(room, pid) {
-  const p = room.players[pid], d = (room.sn && room.sn.diff) || 2;
-  if (!p || !p.bot) return 1 + Math.floor(Math.random() * 6);
-  const r = Math.random();
-  if (d === 1) return 1 + Math.floor(Math.random() * 4);
-  if (d === 3) return r < 0.2 ? 6 : 2 + Math.floor(Math.random() * 5);
-  return 1 + Math.floor(Math.random() * 6);
+function xoMk(xo, pid) { return xo.order.indexOf(pid) === 0 ? 'X' : 'O' }
+function xoMove(room, pid, i) {
+  const xo = room.xo; if (!xo || xo.win || room.phase !== 'xo') return;
+  if (xo.order[xo.turn] !== pid) return;
+  i = i | 0; if (i < 0 || i > 8 || xo.b[i]) return;
+  const p = room.players[pid]; if (!p) return;
+  xo.b[i] = xoMk(xo, pid); xo.seq++;
+  xoLog(room, p.name + ': ' + xoMk(xo, pid) + ' في خانة ' + (i + 1));
+  const L = xoLine(xo.b);
+  if (L) { xo.win = pid; xo.line = L; xoLog(room, '🏆 ' + p.name + ' كسب!'); bcast(room); return }
+  if (xo.b.every(v => v)) { xo.win = 'draw'; xoLog(room, 'تعادل — البورد اتملت'); bcast(room); return }
+  xo.turn = (xo.turn + 1) % xo.order.length; bcast(room); xoBot(room);
 }
-function snNext(room) {
-  const sn = room.sn, n = sn.order.length;
-  for (let i = 1; i <= n; i++) { const t = (sn.turn + i) % n; if (room.players[sn.order[t]]) { sn.turn = t; return } }
+function xoScore(b, me, op, turn, d) {
+  const L = xoLine(b);
+  if (L) return b[L[0]] === me ? 10 - d : d - 10;
+  if (b.every(v => v)) return 0;
+  const free = []; for (let i = 0; i < 9; i++) if (!b[i]) free.push(i);
+  let best = turn === me ? -99 : 99;
+  for (const i of free) {
+    b[i] = turn;
+    const sc = xoScore(b, me, op, turn === me ? op : me, d + 1);
+    b[i] = '';
+    if (turn === me) { if (sc > best) best = sc } else { if (sc < best) best = sc }
+  }
+  return best;
 }
-function snRoll(room, pid) {
-  const sn = room.sn; if (!sn || sn.win || room.phase !== 'snake') return;
-  if (sn.order[sn.turn] !== pid) return;
-  const p = room.players[pid]; if (!p) { snNext(room); bcast(room); snBot(room); return }
-  const d = snDice(room, pid); let to = (sn.pos[pid] | 0) + d, msg = '';
-  if (to > 100) { to = 200 - to; msg = 'عدّى الـ١٠٠ فرجع لـ' + to }
-  let land = to;
-  if (SNL[to]) { land = SNL[to]; msg = '⬆ سلم! من ' + to + ' لـ' + land }
-  else if (SNS[to]) { land = SNS[to]; msg = '⬇ تعبان! من ' + to + ' لـ' + land }
-  sn.pos[pid] = land; sn.dice = d; sn.seq++; p.score = land;
-  snLog(room, p.name + ': ' + d + (msg ? ' — ' + msg : ' → ' + land));
-  if (land >= 100) { sn.win = pid; snLog(room, '🏆 ' + p.name + ' وصل ١٠٠ وكسب!'); bcast(room); return }
-  snNext(room); sn.turnAt = T(); bcast(room); snBot(room);
+function xoBest(b, me, op) {
+  const free = []; for (let i = 0; i < 9; i++) if (!b[i]) free.push(i);
+  let bi = free[0], bs = -99;
+  for (const i of free) { b[i] = me; const sc = xoScore(b, me, op, op, 1); b[i] = ''; if (sc > bs) { bs = sc; bi = i } }
+  return bi;
 }
-const SNTURN = 25000;
-function snTick(room, now) {
-  const sn = room.sn; if (!sn || sn.win || room.phase !== 'snake') return;
-  if (Math.floor(now / 1000) !== room.lastB) { room.lastB = Math.floor(now / 1000); bcast(room) }
-  const pid = sn.order[sn.turn], p = room.players[pid];
-  if (!p) { snNext(room); sn.turnAt = T(); bcast(room); snBot(room); return }
-  if (p.bot) return;
-  if (!p.ws) { snLog(room, '⏳ ' + p.name + ' مش متصل — الدور عدّى'); snNext(room); sn.turnAt = T(); bcast(room); snBot(room); return }
-  if (now - (sn.turnAt || now) >= SNTURN) { snLog(room, '⌛ الوقت خلص على ' + p.name + ' — رمينا الزهر بداله'); snRoll(room, pid) }
+function xoPick(xo, pid) {
+  const free = []; for (let i = 0; i < 9; i++) if (!xo.b[i]) free.push(i);
+  if (!free.length) return null;
+  const me = xoMk(xo, pid), op = me === 'X' ? 'O' : 'X', b = xo.b.slice(), d = xo.diff;
+  const rnd = () => free[Math.floor(Math.random() * free.length)];
+  if (d === 1) return rnd();
+  if (d === 2) return Math.random() < 0.45 ? rnd() : xoBest(b, me, op);
+  return xoBest(b, me, op);
 }
-function snBot(room) {
-  const sn = room.sn; if (!sn || sn.win || room.phase !== 'snake') return;
-  const pid = sn.order[sn.turn], p = room.players[pid];
-  if (!p) { snNext(room); bcast(room); return setTimeout(() => { if (room.sn === sn) snBot(room) }, 500) }
-  if (p.bot) setTimeout(() => { if (room.sn === sn && room.phase === 'snake') snRoll(room, pid) }, 1300);
+function xoBot(room) {
+  const xo = room.xo; if (!xo || xo.win || room.phase !== 'xo') return;
+  const pid = xo.order[xo.turn], p = room.players[pid];
+  if (!p) return;
+  if (p.bot) setTimeout(() => { if (room.xo === xo && room.phase === 'xo') { const i = xoPick(xo, pid); if (i != null) xoMove(room, pid, i) } }, 850);
 }
 // ================= الجاسوس =================
 const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a };
@@ -806,7 +811,7 @@ function leaveRoom(room, p, ws) {
   if (!hum.length) { delete rooms[room.code]; return }
   if (room.host === p.id) { const n = hum.find(x => x.ws) || hum[0]; room.host = n.id }
   sys(room, p.name + ' خرج من الغرفة');
-  if (room.game === 'snake' && room.sn) { const i = room.sn.order.indexOf(p.id); if (i >= 0) { room.sn.order.splice(i, 1); delete room.sn.pos[p.id]; if (i < room.sn.turn) room.sn.turn--; if (room.sn.turn >= room.sn.order.length) room.sn.turn = 0; if (!room.sn.order.length) { room.phase = 'lobby'; room.sn = null } else if (room.sn.order.length === 1 && !room.sn.win && room.phase === 'snake') { const w = room.sn.order[0], wp = room.players[w]; room.sn.win = w; snLog(room, '🚪 الخصم خرج — ' + (wp ? wp.name : '') + ' كسب!') } } bcast(room); return }
+  if (room.game === 'xo' && room.xo) { const i = room.xo.order.indexOf(p.id); if (i >= 0) { room.xo.order.splice(i, 1); if (i < room.xo.turn) room.xo.turn--; if (room.xo.turn >= room.xo.order.length) room.xo.turn = 0; if (!room.xo.order.length) { room.phase = 'lobby'; room.xo = null } else if (!room.xo.win && room.phase === 'xo') { const w = room.xo.order[0], wp = room.players[w]; room.xo.win = w; xoLog(room, '🚪 الخصم خرج — ' + (wp ? wp.name : '') + ' كسب!') } } bcast(room); return }
   if (room.game === 'spy' && room.sp) { spyDrop(room, p.id); bcast(room); return }
   if (room.game === 'duel' && room.du && room.phase[0] === 'd') { duelDrop(room, p.id); bcast(room); return }
   if (room.phase !== 'lobby' && room.game === 'who') { const i = room.seats.findIndex(s => s.id === p.id); if (i >= 0) { const wasTurn = i === room.turn; room.seats.splice(i, 1); if (i < room.turn) room.turn--; if (wasTurn) room.turn--; if (room.phase === 'play') { if (live(room).length <= 1) finish(room); else if (wasTurn) nextTurn(room) } } }
@@ -842,12 +847,12 @@ function msg(ws, m) {
   if (m.t === 'vmute') { p.mm = m.m ? 1 : 0; bcast(room); return }
   if (host && m.t === 'kick') { const q = room.players[m.id]; if (q && q.id !== p.id) { if (q.ws) send(q.ws, { t: 'kicked' }); const w = q.ws || {}; leaveRoom(room, q, w) } return }
   if (host && m.t === 'host') { const q = room.players[m.id]; if (q && !q.bot && q.ws) { room.host = q.id; sys(room, q.name + ' بقى الهوست 👑'); bcast(room) } return }
-  if (host && m.t === 'tolobby' && room.phase !== 'lobby') { room.phase = 'lobby'; room.seats = []; room.sp = null; room.du = null; room.pend = null; for (const x of Object.values(room.players)) x.ready = false; bcast(room); return }
-  const startGame = () => { room.game === 'spy' ? startSpy(room) : room.game === 'duel' ? startDuel(room) : room.game === 'snake' ? snStart(room) : startRound(room) };
-  if (room.game === 'snake' && room.sn && room.phase === 'snake') {
-    if (m.t === 'roll') { snRoll(room, p.id); return }
-    if (m.t === 'snre') { if (host) snStart(room); return }
-    if (m.t === 'sndiff' && host) { room.sn.diff = Math.max(1, Math.min(3, +m.v | 0)); bcast(room); return }
+  if (host && m.t === 'tolobby' && room.phase !== 'lobby') { room.phase = 'lobby'; room.seats = []; room.sp = null; room.du = null; room.xo = null; room.pend = null; for (const x of Object.values(room.players)) x.ready = false; bcast(room); return }
+  const startGame = () => { room.game === 'spy' ? startSpy(room) : room.game === 'duel' ? startDuel(room) : room.game === 'xo' ? xoStart(room) : startRound(room) };
+  if (room.game === 'xo' && room.xo && room.phase === 'xo') {
+    if (m.t === 'xo') { xoMove(room, p.id, m.i); return }
+    if (m.t === 'xore') { if (host) xoStart(room); return }
+    if (m.t === 'xodiff' && host) { room.xo.diff = Math.max(1, Math.min(3, +m.v | 0)); bcast(room); return }
     return
   }
   const chkReady = () => { const hum = Object.values(room.players).filter(x => !x.bot && x.ws); if (hum.length && hum.every(x => x.ready)) startGame(); else bcast(room) };
@@ -855,7 +860,7 @@ function msg(ws, m) {
     if (m.t === 'ready') { p.ready = !p.ready; chkReady(); return }
     if (!host) return;
     if (m.t === 'set') {
-      if (CATS[m.cat]) room.cat = m.cat; if (m.game === 'who' || m.game === 'spy' || m.game === 'duel' || m.game === 'snake') room.game = m.game;
+      if (CATS[m.cat]) room.cat = m.cat; if (m.game === 'who' || m.game === 'spy' || m.game === 'duel' || m.game === 'xo') room.game = m.game;
       if (m.sdiff) room.sdiff = Math.max(1, Math.min(3, +m.sdiff | 0));
       if (m.dcat && DB.cats.some(c => c.id === m.dcat)) room.dcat = m.dcat; if (m.dT) room.dT = Math.max(20, Math.min(600, +m.dT | 0));
       if (m.dur) room.dur = Math.max(20, Math.min(1800, +m.dur | 0)); if (m.spies) room.spies = m.spies == 2 ? 2 : 1;
