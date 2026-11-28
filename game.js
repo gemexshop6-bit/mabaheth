@@ -690,7 +690,19 @@ function profState() {
 }
 var _rd = render; render = function () { profState(); try { A.classList.remove('hm') } catch (e) { } return _rd.apply(this, arguments) };
 function profChip() { var e = document.querySelector('.home .panel'); if (!e || document.getElementById('pchip')) return; var p = profLoad(), L = lvOf(p.xp), d = document.createElement('div'); d.id = 'pchip'; d.className = 'pchip'; d.onclick = profOpen; d.innerHTML = '<span class="pav">' + avOf(p) + '</span><div class="pin"><b>' + esc(myname || '') + bdH(p.bd) + ' لفل ' + L.l + '</b><div class="xb"><i style="width:' + Math.min(100, L.a / L.n * 100) + '%"></i></div></div><span class="pco">🪙 ' + p.c + '</span><button class="lbb fbb" onclick="event.stopPropagation();frOpen(\'f\')">👥<b class="fbd" id="fbd" style="display:none"></b></button><button class="lbb" onclick="event.stopPropagation();lbOpen()">🏆</button>'; e.insertBefore(d, e.firstChild) }
-var _hm = home; home = function () { _hm.apply(this, arguments); profChip(); try { A.classList.add('hm') } catch (e) { } };
+var _hm = home; home = function () { _hm.apply(this, arguments); profChip(); try { A.classList.add('hm') } catch (e) { } homeFit(); setTimeout(homeFit, 400); setTimeout(homeFit, 1500) };
+function homeFit() {
+  try {
+    var h = document.querySelector('#app>.home'), A = document.getElementById('app'); if (!h || !A) return;
+    h.style.zoom = ''; var av = A.clientHeight, need = h.scrollHeight;
+    if (av > 0 && need > av + 1) h.style.zoom = Math.max(0.5, Math.floor(av / need * 100) / 100)
+  } catch (e) { }
+}
+var _hfT = 0; function homeFitSoon() { clearTimeout(_hfT); _hfT = setTimeout(homeFit, 60) }
+addEventListener('resize', homeFitSoon); addEventListener('orientationchange', function () { setTimeout(homeFit, 300) });
+try { new MutationObserver(homeFitSoon).observe(document.getElementById('app'), { childList: true, subtree: true }) } catch (e) { }
+try { document.fonts && document.fonts.ready.then(homeFitSoon) } catch (e) { }
+
 /* ===== تحدي اليوم: ٥ أسئلة كل يوم + سلسلة أيام + جوايز عملات ===== */
 var DCD = null, DCI = 0, DCA = [], DCR = null;
 function dcKey() { try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()) } catch (e) { return new Date().toISOString().slice(0, 10) } }
