@@ -56,7 +56,7 @@ function home() {
   ${iv ? '' : `<div class="row"><button class="btn y" onclick="mk()">🎉 اعمل غرفة</button></div>`}
   <div class="row"><input id="cd" class="inp" inputmode="numeric" maxlength="4" placeholder="كود الغرفة" value="${esc(iv)}"><button class="btn t" onclick="jn()">ادخل غرفة</button></div>
   <div id="rl" class="rl"></div>
-  <div class="row"><button class="btn p" onclick="helpOpen()">📖 إزاي تلعب</button><button class="btn" onclick="stOpen()">إحصائياتي</button><button class="btn" onclick="fsToggle()">⛶ ملء الشاشة</button><button class="btn" onclick="theme()">${document.documentElement.dataset.theme==='dark'?'☀️ فاتح':'🌙 غامق'}</button></div></div><div class="snc2" onclick="xoOpen()"><span class="e"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9.5 9.5l21 21M30.5 9.5l-21 21" fill="none" stroke="#2b2140" stroke-width="6" stroke-linecap="round"/><circle cx="20" cy="20" r="17" fill="none" stroke="#2b2140" stroke-width="3.2" opacity=".55"/></svg></span><div class="t"><b>إكس أو</b><small>العب لوحدك مع بوت بدرجة صعوبة، أو اعمل غرفة لصاحبك</small></div><span class="g">العب</span></div><div class="snc2 upd" onclick="helpOpen()"><span class="e"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.6l3.4 9.6 9.6 3.4-9.6 3.4L16 28.6l-3.4-9.6L3 15.6l9.6-3.4z" fill="#FFD75E" stroke="#2b2140" stroke-width="2.4" stroke-linejoin="round"/></svg></span><div class="t"><b>تحديث جديد</b><small>بوتات أذكى وأسئلة أكتر في "اعرف مين معايا" و"الجاسوس"</small></div><span class="g">اعرف</span></div><div class="cont"><svg viewBox="0 0 32 32" aria-hidden="true" style="width:18px;height:18px;flex:none"><rect x="3" y="7" width="26" height="18" rx="3" fill="#fff" stroke="#2b2140" stroke-width="2.4"/><path d="M4 9l12 9 12-9" fill="none" stroke="#2b2140" stroke-width="2.4" stroke-linejoin="round"/></svg> للتواصل والاقتراحات: <a href="mailto:lamhgame23@gmail.com" dir="ltr">lamhgame23@gmail.com</a></div><div class="dev">تطوير: elnaholy</div></div>`;
+  <div class="row"><button class="btn p" onclick="helpOpen()">📖 إزاي تلعب</button><button class="btn" onclick="stOpen()">إحصائياتي</button><button class="btn" onclick="fsToggle()">⛶ ملء الشاشة</button><button class="btn" onclick="theme()">${document.documentElement.dataset.theme==='dark'?'☀️ فاتح':'🌙 غامق'}</button></div></div><div class="snrow"><div class="snc2" onclick="xoOpen()"><span class="e"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9.5 9.5l21 21M30.5 9.5l-21 21" fill="none" stroke="#2b2140" stroke-width="6" stroke-linecap="round"/><circle cx="20" cy="20" r="17" fill="none" stroke="#2b2140" stroke-width="3.2" opacity=".55"/></svg></span><div class="t"><b>إكس أو</b><small>العب لوحدك مع بوت بدرجة صعوبة، أو اعمل غرفة لصاحبك</small></div><span class="g">العب</span></div><div class="snc2 lc" onclick="ludoOpen()"><span class="e"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="5" width="30" height="30" rx="7" fill="#fff" stroke="#2b2140" stroke-width="3"/><circle cx="14" cy="14" r="3" fill="#2b2140"/><circle cx="26" cy="14" r="3" fill="#2b2140"/><circle cx="20" cy="20" r="3" fill="#2b2140"/><circle cx="14" cy="26" r="3" fill="#2b2140"/><circle cx="26" cy="26" r="3" fill="#2b2140"/></svg></span><div class="t"><b>ليدو</b><small>٢ لـ ٤ لاعبين مع بوتات</small></div><span class="g">العب</span></div></div><div class="snc2 upd" onclick="helpOpen()"><span class="e"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.6l3.4 9.6 9.6 3.4-9.6 3.4L16 28.6l-3.4-9.6L3 15.6l9.6-3.4z" fill="#FFD75E" stroke="#2b2140" stroke-width="2.4" stroke-linejoin="round"/></svg></span><div class="t"><b>تحديث جديد</b><small>بوتات أذكى وأسئلة أكتر في "اعرف مين معايا" و"الجاسوس"</small></div><span class="g">اعرف</span></div><div class="cont"><svg viewBox="0 0 32 32" aria-hidden="true" style="width:18px;height:18px;flex:none"><rect x="3" y="7" width="26" height="18" rx="3" fill="#fff" stroke="#2b2140" stroke-width="2.4"/><path d="M4 9l12 9 12-9" fill="none" stroke="#2b2140" stroke-width="2.4" stroke-linejoin="round"/></svg> للتواصل والاقتراحات: <a href="mailto:lamhgame23@gmail.com" dir="ltr">lamhgame23@gmail.com</a></div><div class="dev">تطوير: elnaholy</div></div>`;
   fetch('/rooms').then(r => r.json()).then(l => { const e = $('rl'); if (!e || S) return; e.innerHTML = l.length ? '<b>غرف مفتوحة:</b> ' + l.map(r => `<button class="chip" onclick="$('cd').value='${r.code}';jn()">${r.code} • ${esc(r.host)} (${r.n})</button>`).join('') : '' }).catch(() => { });
 }
 function mk() { const n = nm(); const f = () => send({ t: 'create', name: n, ...profInfo() }); if (ws && ws.readyState === 1) f(); else conn(f) }
@@ -86,7 +86,7 @@ function rhist() {
   if (!S.rh.length) return '<p class="mut">لسه مفيش جولات اتلعبت</p>';
   return `<div class="rhs">${[...S.rh].reverse().map(r => { const c = cfg.cats.find(x => x.id === r.cat) || {}; return `<div class="rh"><b>#${r.n}</b> ${r.g === 'spy' ? '🕵️' : r.g === 'duel' ? '⚔️' : '🎭'} ${r.g === 'duel' ? '' : c.emoji || ''} <span>${r.w.length ? '🏆 ' + r.w.map(esc).join('، ') : esc(r.note || '—')}</span>${r.w.length && r.note ? ` <small>${esc(r.note)}</small>` : ''}</div>` }).join('')}</div>`;
 }
-const GAMES = [['who', '🎭', 'اعرف مين معايا'], ['spy', '🕵️', 'الجاسوس'], ['duel', '⚔️', 'المبارزة'], ['xo', '🎮', 'إكس أو']];
+const GAMES = [['who', '🎭', 'اعرف مين معايا'], ['spy', '🕵️', 'الجاسوس'], ['duel', '⚔️', 'المبارزة'], ['xo', '🎮', 'إكس أو'], ['ludo', '🎮', 'ليدو']];
 function lobby() {
   const host = S.host === S.you, me = pl(S.you), spy = S.game === 'spy', duel = S.game === 'duel', n = S.players.length, hum = S.players.filter(p => !p.bot && p.on), rd = hum.filter(p => p.ready).length;
   const opt = (arr, cur, key, fmtf) => `<div class="row wrap">${arr.map(v => `<button class="chip ${cur === v ? 'sel' : ''}" ${host ? `onclick="send({t:'set',${key}:${v}})"` : 'disabled'}>${fmtf(v)}</button>`).join('')}</div>`;
@@ -250,7 +250,7 @@ function xoWin() {
 function stOpen() {
   var p = profLoad(), s = p.st, lv = lvOf(p.xp), g = s.g || {};
   var rate = s.m ? Math.round(s.w * 100 / s.m) : 0;
-  var rows = [['who', 'اعرف مين معايا'], ['spy', 'الجاسوس'], ['duel', 'المبارزة'], ['xo', 'إكس أو']].map(function (r) {
+  var rows = [['who', 'اعرف مين معايا'], ['spy', 'الجاسوس'], ['duel', 'المبارزة'], ['xo', 'إكس أو'], ['ludo', 'ليدو']].map(function (r) {
     var v = g[r[0]] || [0, 0];
     return '<div class="strow"><b>' + r[1] + '</b><span>' + arN(v[0]) + ' ماتش • ' + arN(v[1]) + ' فوز</span></div>'
   }).join('');
@@ -304,6 +304,7 @@ function duelBody() {
 function body() {
   const host = S.host === S.you, cat = (cfg.cats.find(c => c.id === S.cat) || {});
   if (S.game === 'xo') return S.phase === 'lobby' ? xoLobby() : xoBody();
+  if (S.game === 'ludo') return S.phase === 'lobby' ? ludoLobby() : ludoBody();
   if (S.phase === 'lobby') return lobby();
   if (S.phase[0] === 's') return spyBody();
   if (S.phase[0] === 'd') return duelBody();
@@ -401,7 +402,7 @@ function renderNow() {
   const keep = {}; ['fq', 'gs', 'ci', 'cl'].forEach(id => { const e = $(id); if (e) keep[id] = [e.value, document.activeElement === e] });
   const sc = $('msgs') ? $('msgs').scrollTop : 0, bot = $('msgs') ? ($('msgs').scrollHeight - $('msgs').scrollTop - $('msgs').clientHeight < 40) : true;
   const tl = S.phase === 'play' ? S.left : (S.sp && 'sclue svote sguess'.includes(S.phase) ? S.sp.left : (S.du && S.phase === 'dplay' && S.du.cur && !S.du.cur.sd ? S.du.tl : null)), timer = tl != null ? `<span class="tm" id="tm">⏱ ${fmt(tl)}</span>` : '';
-  A.innerHTML = `<div class="hd"><b class="ttl">${S.game === 'spy' ? '🕵️' : S.game === 'duel' ? '⚔️' : S.game === 'xo' ? '🎮' : '🎭'} ${S.game === 'duel' ? '' : esc((cfg.cats.find(c => c.id === S.cat) || {}).emoji || '')} ${S.code}</b><span class="chip me myp" title="نقطك في الغرفة">⭐ ${pl(S.you).score}</span>${timer}<span class="sp"></span><span id="vslot"></span><button class="ib" title="لينك دعوة" onclick="shareLink()">🔗</button><button class="ib" onclick="side=!side;render()">💬</button><button class="ib" onclick="helpOpen()">📖</button><button class="ib" onclick="theme()">${document.documentElement.dataset.theme === 'dark' ? '☀️' : '🌙'}</button><button class="ib" onclick="fsToggle()">⛶</button><button class="ib rd" onclick="leaveRoom()">🚪</button></div>
+  A.innerHTML = `<div class="hd"><b class="ttl">${S.game === 'spy' ? '🕵️' : S.game === 'duel' ? '⚔️' : S.game === 'xo' || S.game === 'ludo' ? '🎮' : '🎭'} ${S.game === 'duel' ? '' : esc((cfg.cats.find(c => c.id === S.cat) || {}).emoji || '')} ${S.code}</b><span class="chip me myp" title="نقطك في الغرفة">⭐ ${pl(S.you).score}</span>${timer}<span class="sp"></span><span id="vslot"></span><button class="ib" title="لينك دعوة" onclick="shareLink()">🔗</button><button class="ib" onclick="side=!side;render()">💬</button><button class="ib" onclick="helpOpen()">📖</button><button class="ib" onclick="theme()">${document.documentElement.dataset.theme === 'dark' ? '☀️' : '🌙'}</button><button class="ib" onclick="fsToggle()">⛶</button><button class="ib rd" onclick="leaveRoom()">🚪</button></div>
   <div class="main ${side ? '' : 'noside'}"><div class="mid">${body()}</div>${side ? sidebar() : ''}</div>`;
   for (const id in keep) { const e = $(id); if (e) { e.value = keep[id][0]; if (keep[id][1]) e.focus() } }
   const mg = $('msgs'); if (mg) mg.scrollTop = bot ? mg.scrollHeight : sc;
@@ -831,7 +832,7 @@ function dcDoneView() {
 function profClose() { var m = document.getElementById('profm'); if (m) m.remove(); if (!S) home() }
 function profOpen() {
   if (document.getElementById('profm')) return; ensureId(myname); var p = profLoad(), L = lvOf(p.xp), s = p.st, d = document.createElement('div'); d.id = 'profm'; d.className = 'modal'; d.onclick = function (e) { if (e.target === d) profClose() };
-  var gl = { who: 'اعرف مين معايا', spy: 'الجاسوس', duel: 'المبارزة', xo: 'إكس أو' };
+  var gl = { who: 'اعرف مين معايا', spy: 'الجاسوس', duel: 'المبارزة', xo: 'إكس أو', ludo: 'ليدو' };
   var av = CH.map(function (a, i) { var o = p.own.indexOf(i) >= 0; return '<button class="avb' + (p.av === i && !p.ap ? ' on' : '') + (o ? '' : ' lk') + '" title="' + CHN[i] + '" onclick="avPick(' + i + ')"><span class="av">' + chSvg(i) + '</span>' + (o ? '' : '<small>🪙' + AVP[i] + '</small>') + '</button>' }).join('');
   var ac = ACH.map(function (a) { var o = p.ac.indexOf(a[0]) >= 0; return '<div class="acb' + (o ? ' on' : '') + '" title="' + a[3] + '"><span>' + (o ? a[1] : '🔒') + '</span><small>' + a[2] + '</small></div>' }).join('');
   var gs = Object.keys(gl).map(function (k) { var g = s.g[k] || [0, 0]; return '<div class="stb"><b>' + g[1] + '/' + g[0] + '</b><small>' + gl[k] + '</small></div>' }).join('');
@@ -1004,3 +1005,124 @@ function frAns(h, ok) { fapi('ans', { h: h, ok: ok ? 1 : 0 }).then(function () {
 function frDel(h) { if (!confirm('تشيله من الأصدقاء؟')) return; fapi('del', { h: h }).then(function () { FR.fr = FR.fr.filter(function (x) { return x.h !== h }); frRender() }) }
 function frInv(h, b) { fapi('inv', { h: h, rm: S && S.code }).then(function (j) { if (j.st === 'sent') { toast('اتبعتله الدعوة'); if (b) { b.textContent = 'اتبعتت'; b.disabled = true } } else if (j.st === 'off') toast('صاحبك مش متصل دلوقتي'); else toast('معرفتش أبعت الدعوة') }) }
 setTimeout(fpoll, 2500); setInterval(fpoll, 10000);
+
+/* ================= ليدو ================= */
+var LUC = ['#FF5E5B', '#2FBF71', '#FFC83D', '#4D8DFF'], LUCN = ['أحمر', 'أخضر', 'أصفر', 'أزرق'], LUBOOT = null, LUWIN = 0;
+var LUP = (function () {
+  var s = [], c, r; function a(x, y) { s.push([x, y]) }
+  for (c = 1; c <= 5; c++) a(c, 6); for (r = 5; r >= 0; r--) a(6, r); a(7, 0); a(8, 0);
+  for (r = 1; r <= 5; r++) a(8, r); for (c = 9; c <= 14; c++) a(c, 6); a(14, 7); a(14, 8);
+  for (c = 13; c >= 9; c--) a(c, 8); for (r = 9; r <= 14; r++) a(8, r); a(7, 14); a(6, 14);
+  for (r = 13; r >= 9; r--) a(6, r); for (c = 5; c >= 0; c--) a(c, 8); a(0, 7); a(0, 6);
+  return s
+})();
+var LUH = [[1, 7], [2, 7], [3, 7], [4, 7], [5, 7]], LUHS = [
+  [[1, 7], [2, 7], [3, 7], [4, 7], [5, 7]], [[7, 1], [7, 2], [7, 3], [7, 4], [7, 5]],
+  [[13, 7], [12, 7], [11, 7], [10, 7], [9, 7]], [[7, 13], [7, 12], [7, 11], [7, 10], [7, 9]]];
+var LUY = [[0, 0], [9, 0], [9, 9], [0, 9]], LUYS = [[2, 2], [4, 2], [2, 4], [4, 4]], LUSAFE = [0, 8, 13, 21, 26, 34, 39, 47];
+function luXY(slot, pos, pi) {
+  if (pos < 0) return [LUY[slot][0] + LUYS[pi][0], LUY[slot][1] + LUYS[pi][1]];
+  if (pos <= 50) { var q = LUP[(slot * 13 + pos) % 52]; return [q[0] + .5, q[1] + .5] }
+  if (pos <= 55) { var h = LUHS[slot][pos - 51]; return [h[0] + .5, h[1] + .5] }
+  var o = [[-.55, -.55], [.55, -.55], [-.55, .55], [.55, .55]][slot]; return [7.5 + o[0], 7.5 + o[1]]
+}
+function luDie(v, on) {
+  var P = { 1: [[5, 5]], 2: [[2.8, 2.8], [7.2, 7.2]], 3: [[2.8, 2.8], [5, 5], [7.2, 7.2]], 4: [[2.8, 2.8], [7.2, 2.8], [2.8, 7.2], [7.2, 7.2]], 5: [[2.8, 2.8], [7.2, 2.8], [5, 5], [2.8, 7.2], [7.2, 7.2]], 6: [[2.8, 2.5], [7.2, 2.5], [2.8, 5], [7.2, 5], [2.8, 7.5], [7.2, 7.5]] };
+  var d = (P[v] || []).map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="1.05" fill="#2b2140"/>' }).join('');
+  return '<svg viewBox="0 0 10 10" aria-hidden="true"><rect x=".6" y=".6" width="8.8" height="8.8" rx="2.2" fill="#fff" stroke="#2b2140" stroke-width=".7"/>' + (v ? d : '<path d="M3.6 3.8q0-1.6 1.4-1.6t1.4 1.4q0 .9-1 1.4-.4.3-.4.9M5 7.1v.1" fill="none" stroke="#2b2140" stroke-width=".9" stroke-linecap="round"/>') + '</svg>'
+}
+function luBoard(lu, me, can) {
+  var used = {}; lu.seats.forEach(function (s) { used[s.slot] = s });
+  var g = '<rect x="0" y="0" width="15" height="15" rx=".6" fill="#fffdf6" stroke="#2b2140" stroke-width=".18"/>';
+  for (var sl = 0; sl < 4; sl++) {
+    var u = !!used[sl], x = LUY[sl][0], y = LUY[sl][1], col = u ? LUC[sl] : '#d9d4c7';
+    g += '<rect x="' + x + '" y="' + y + '" width="6" height="6" fill="' + col + '" stroke="#2b2140" stroke-width=".14"/>';
+    g += '<rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="4" height="4" rx=".7" fill="#fff" stroke="#2b2140" stroke-width=".1"/>';
+    for (var k = 0; k < 4; k++) g += '<circle cx="' + (x + LUYS[k][0]) + '" cy="' + (y + LUYS[k][1]) + '" r=".42" fill="' + (u ? LUC[sl] : '#d9d4c7') + '" opacity=".35"/>'
+  }
+  LUP.forEach(function (c, i) {
+    var st = i % 13 === 0 ? (i / 13) : -1, fill = st >= 0 && used[st] ? LUC[st] : (st >= 0 ? '#d9d4c7' : '#fff');
+    g += '<rect x="' + c[0] + '" y="' + c[1] + '" width="1" height="1" fill="' + fill + '" stroke="#2b2140" stroke-width=".08"/>';
+    if (LUSAFE.indexOf(i) >= 0 && st < 0) g += '<path d="M' + (c[0] + .5) + ' ' + (c[1] + .2) + 'L' + (c[0] + .62) + ' ' + (c[1] + .42) + 'L' + (c[0] + .86) + ' ' + (c[1] + .46) + 'L' + (c[0] + .68) + ' ' + (c[1] + .62) + 'L' + (c[0] + .72) + ' ' + (c[1] + .86) + 'L' + (c[0] + .5) + ' ' + (c[1] + .74) + 'L' + (c[0] + .28) + ' ' + (c[1] + .86) + 'L' + (c[0] + .32) + ' ' + (c[1] + .62) + 'L' + (c[0] + .14) + ' ' + (c[1] + .46) + 'L' + (c[0] + .38) + ' ' + (c[1] + .42) + 'Z" fill="#b9b2a2"/>'
+  });
+  for (sl = 0; sl < 4; sl++) LUHS[sl].forEach(function (c) { g += '<rect x="' + c[0] + '" y="' + c[1] + '" width="1" height="1" fill="' + (used[sl] ? LUC[sl] : '#d9d4c7') + '" stroke="#2b2140" stroke-width=".08" opacity=".9"/>' });
+  var T = [[6, 6, 9, 6, 7.5, 7.5], [9, 6, 9, 9, 7.5, 7.5], [9, 9, 6, 9, 7.5, 7.5], [6, 9, 6, 6, 7.5, 7.5]], TS = [0, 1, 2, 3];
+  g += '<polygon points="6,6 7.5,7.5 6,9" fill="' + (used[0] ? LUC[0] : '#d9d4c7') + '" stroke="#2b2140" stroke-width=".08"/><polygon points="6,6 9,6 7.5,7.5" fill="' + (used[1] ? LUC[1] : '#d9d4c7') + '" stroke="#2b2140" stroke-width=".08"/><polygon points="9,6 9,9 7.5,7.5" fill="' + (used[2] ? LUC[2] : '#d9d4c7') + '" stroke="#2b2140" stroke-width=".08"/><polygon points="6,9 9,9 7.5,7.5" fill="' + (used[3] ? LUC[3] : '#d9d4c7') + '" stroke="#2b2140" stroke-width=".08"/>';
+  var cnt = {}, pcs = '';
+  lu.seats.forEach(function (s) {
+    (lu.pcs[s.id] || []).forEach(function (pos, pi) {
+      var xy = luXY(s.slot, pos, pi), key = pos < 0 ? 'y' + s.slot + pi : Math.round(xy[0] * 10) + ',' + Math.round(xy[1] * 10);
+      var n = cnt[key] = (cnt[key] || 0) + 1, dx = (n - 1) * .22 - (n > 1 ? .11 : 0), dy = (n - 1) * -.1;
+      var mine = s.id === me, canp = can && mine && lu.mv.indexOf(pi) >= 0, last = lu.last && lu.last.id === s.id && lu.last.pi === pi;
+      pcs += '<g class="lup' + (canp ? ' can' : '') + '" transform="translate(' + (xy[0] + dx).toFixed(2) + ' ' + (xy[1] + dy).toFixed(2) + ')"' + (canp ? ' onclick="send({t:\'lmove\',pi:' + pi + '})"' : '') + '>' +
+        (canp ? '<circle r=".62" fill="none" stroke="#2b2140" stroke-width=".12" stroke-dasharray=".25 .2" class="lring"/>' : '') +
+        (last ? '<circle r=".6" fill="none" stroke="#fff" stroke-width=".1"/>' : '') +
+        '<circle r=".4" fill="' + LUC[s.slot] + '" stroke="#2b2140" stroke-width=".11"/><circle cx="-.1" cy="-.12" r=".14" fill="#fff" opacity=".55"/>' + (canp ? '<circle r=".62" fill="transparent"/>' : '') + '</g>'
+    })
+  });
+  return '<svg class="lubd" viewBox="0 0 15 15" role="img" aria-label="لوح ليدو">' + g + pcs + '</svg>'
+}
+function luWho(s) {
+  var lu = S.lu, on = lu.order[lu.turn] === s.id && !lu.win, done = (lu.pcs[s.id] || []).filter(function (x) { return x === 56 }).length, p = pl(s.id) || {};
+  return '<div class="xop' + (on ? ' on' : '') + '"><i class="ludot" style="background:' + LUC[s.slot] + '"></i><b' + (s.id === S.you ? ' style="text-decoration:underline"' : '') + '>' + esc(s.name) + '</b>' + (done ? '<small>' + done + '</small>' : '') + '</div>'
+}
+function ludoBody() {
+  var lu = S.lu, me = S.you, host = S.host === S.you;
+  if (!lu) return '<div class="lob"><p class="mut">لحظة...</p></div>';
+  var cur = lu.order[lu.turn], my = cur === me && !lu.win, can = my && lu.rolled && lu.mv.length > 1, st, act = '';
+  var cs = lu.seats.filter(function (s) { return s.id === cur })[0];
+  if (lu.win) {
+    var w = lu.seats.filter(function (s) { return s.id === lu.win })[0];
+    st = '<div class="xow">' + (w ? 'كسب: ' + esc(w.name) + (lu.win === me ? ' — مبروك!' : '') : 'خلصت') + '</div>';
+    act = (host ? '<button class="btn y big2" onclick="send({t:\'lre\'})">العبوا تاني</button><button class="btn big2" onclick="send({t:\'tolobby\'})">رجوع للوبي</button>' : '<p class="mut" style="text-align:center">مستني الهوست يبدأ جولة جديدة</p>')
+  } else if (my && !lu.rolled) { st = '<div class="xot on">دورك — ارمي النرد</div>' }
+  else if (my && lu.rolled && lu.mv.length > 1) { st = '<div class="xot on">اختار الحجر اللي هتحركه</div>' }
+  else if (my && lu.rolled) { st = '<div class="xot on">طلع ' + lu.dice + (lu.mv.length ? '' : ' — مفيش حركة') + '</div>' }
+  else { st = '<div class="xot">دور ' + esc(cs ? cs.name : '') + (lu.rolled ? ' — طلع ' + lu.dice : '') + '</div>' }
+  var dieBtn = '<button class="ludie' + (my && !lu.rolled && !lu.win ? ' on' : '') + '"' + (my && !lu.rolled && !lu.win ? ' onclick="send({t:\'ldice\'})"' : ' disabled') + ' aria-label="النرد">' + luDie(lu.dice, my) + '<span>' + (my && !lu.rolled && !lu.win ? 'ارمي' : (lu.dice ? '' : '')) + '</span></button>';
+  var log = (lu.log || []).slice(-2).map(function (t) { return '<div class="snl">' + esc(t) + '</div>' }).join('');
+  return '<div class="xowrap luwrap"><div class="xotop lutop">' + lu.seats.map(luWho).join('') + '</div><div class="lustat">' + dieBtn + st + '</div>' + (lu.win ? '<div class="xoact">' + act + '</div>' : '') + '<div class="lubox">' + luBoard(lu, me, can || (my && lu.rolled && lu.mv.length === 1)) + '</div>' + (lu.win ? '' : '<div class="xoact">' + act + '</div>') + '<div class="snlog">' + log + '</div></div>'
+}
+function ludoLobby() {
+  var host = S.host === S.you, n = S.players.length;
+  return '<div class="lob"><div class="card"><h3>ليدو • كود الغرفة <span class="code">' + S.code + '</span></h3>'
+    + '<div class="snlobb"><div class="snlb tx"><b>٢ لـ ٤ لاعبين</b><small>لازم 6 عشان تطلع حجر، وأول واحد يوصّل ٤ أحجار للبيت يكسب</small></div><div class="xoi">' + LUC.map(function (c) { return '<i class="ludot big" style="background:' + c + '"></i>' }).join('') + '</div></div>'
+    + plist()
+    + '<div class="row wrap"><button class="chip" onclick="shareLink()">🔗 لينك الدعوة</button><button class="chip" onclick="frOpen(\'f\')">👥 ادعو صديق</button>' + (host ? '<button class="chip" ' + (n >= 4 ? 'disabled' : 'onclick="send({t:\'addbot\'})"') + '>🤖 ضيف بوت</button><button class="chip" onclick="send({t:\'rmbot\'})">➖ شيل بوت</button>' : '') + '</div>'
+    + '<p class="mut">لو لوحدك ضيف بوتات. لو إنتوا ٢ أو ٣ أو ٤ لاعبين حقيقيين، بيتفتح بس عدد الخانات بتاعتكم (' + n + ' دلوقتي).</p>'
+    + (host ? '<button class="btn y big2" onclick="send({t:\'start\'})">🚀 ابدأ (' + Math.max(2, n) + ' لاعبين)</button>' : '<p class="mut">مستني الهوست يبدأ</p>')
+    + (host ? '<button class="btn big2" onclick="send({t:\'set\',game:\'who\'})">🎭 رجّعني لألعاب الغرفة</button>' : '')
+    + '</div></div>'
+}
+function ludoClose() { var m = document.getElementById('lum'); if (m) m.remove() }
+function ludoOpen() {
+  if (document.getElementById('lum')) return;
+  var d = document.createElement('div'); d.id = 'lum'; d.className = 'modal'; d.onclick = function (e) { if (e.target === d) ludoClose() };
+  d.innerHTML = '<div class="dcb"><div class="dchd"><span class="dci">' + LUC.map(function (c) { return '<i class="ludot big" style="background:' + c + '"></i>' }).join('') + '</span><b>ليدو</b></div>' +
+    '<p class="dcq" style="min-height:0;font-size:15px">من ٢ لـ ٤ لاعبين. اطلّع ٤ أحجار للبيت الأول. ٦ بتطلّع حجر وبتلعب تاني.</p>' +
+    '<button class="btn y big2" onclick="ludoSolo(1)">العب لوحدك — ضد بوت</button>' +
+    '<button class="btn t big2" onclick="ludoSolo(2)">لوحدك — ضد ٢ بوت</button>' +
+    '<button class="btn r big2" onclick="ludoSolo(3)">لوحدك — ضد ٣ بوت</button>' +
+    '<button class="btn big2" onclick="ludoRoom()">غرفة مع أصحابك (كود)</button>' +
+    '<div class="row"><button class="btn" onclick="ludoClose()">قفل</button></div></div>';
+  document.body.appendChild(d)
+}
+function ludoSolo(n) { ludoClose(); LUBOOT = { n: n, step: 0 }; mk() }
+function ludoRoom() { ludoClose(); LUBOOT = { n: 0, step: 0 }; mk() }
+function ludoBoot() {
+  if (!LUBOOT || !S || S.phase !== 'lobby' || S.host !== S.you) return;
+  var st = LUBOOT;
+  if (st.step === 0) { st.step = 1; send({ t: 'set', game: 'ludo' }); return }
+  if (S.game !== 'ludo') return;
+  if (!st.n) { LUBOOT = null; return }
+  var bots = S.players.filter(function (p) { return p.bot }).length;
+  if (bots < st.n && S.players.length < 4) { if (st.sent !== bots) { st.sent = bots; send({ t: 'addbot' }) } return }
+  LUBOOT = null; setTimeout(function () { send({ t: 'start' }) }, 200)
+}
+var _rd4 = render; render = function () { ludoBoot(); ludoWin(); return _rd4.apply(this, arguments) };
+function ludoWin() {
+  if (!S || !S.lu || !S.lu.win) { if (!S || !S.lu) LUWIN = 0; return }
+  var k = S.lu.win + ':' + S.code + ':' + S.lu.seq; if (LUWIN === k) return; LUWIN = k;
+  if (S.lu.win === S.you) { try { SFX.win() } catch (e) { } confetti(); setTimeout(confetti, 400) }
+  if (window.LUK !== k) { window.LUK = k; matchEnd('ludo', S.lu.win === S.you, 0); sendProf() }
+}
