@@ -326,4 +326,46 @@ button:disabled{opacity:1;cursor:default}
 @keyframes lupu{50%{transform:scale(1.07)}}
 .ludot{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid #2b2140;flex:none}
 .ludot.big{width:24px;height:24px}
+
+.lugrid{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.lubox{width:min(100%,calc(100vh - 380px),620px);min-width:300px;max-width:100%;margin:0 auto}
+.lubd{width:100%;height:auto;min-width:0;aspect-ratio:1/1;border-radius:14px;box-shadow:0 6px 0 var(--line);display:block}
+.luside{display:flex;flex-direction:column;gap:6px;align-items:stretch;width:min(520px,100%)}
+.lupls{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.lupl{display:flex;align-items:center;gap:6px;border:3px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 3px 0 var(--line);padding:4px 8px;font-size:13px;color:#2b2140;min-width:0}
+.lupl.on{background:var(--y);transform:translateY(-2px)}
+.lupl b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.lud{display:flex;gap:2px}.lud u{width:7px;height:7px;border-radius:50%;border:1.5px solid #2b2140;background:#fff;text-decoration:none}
+.luctl{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 2px}
+.lust{flex:1;text-align:center;font-weight:900;font-size:17px;color:#2b2140;border:3px solid var(--line);border-radius:16px;background:var(--card);padding:10px 8px;box-shadow:0 3px 0 var(--line)}
+.lust.on{background:var(--y)}.lust.win{background:var(--y);font-size:20px}
+.luch{font-size:17px;padding:12px}
+.ludie{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:0;box-shadow:none;cursor:pointer;flex:none}
+.ludie:disabled{cursor:default;opacity:1}
+.lutap{font-weight:900;font-size:14px;background:var(--y);border:3px solid var(--line);border-radius:12px;padding:0 12px;color:#2b2140;animation:lupu 1s ease-in-out infinite}
+.dwrap{perspective:600px;width:var(--s);height:var(--s);margin:10px 8px 14px;position:relative}
+.dcube{width:var(--s);height:var(--s);position:relative;transform-style:preserve-3d;transform:rotateX(var(--fx)) rotateY(var(--fy))}
+.dcube.rolling{animation:lur 1s cubic-bezier(.15,.7,.25,1) both;animation-delay:var(--ad)}
+.dwrap.rolling{animation:luhop 1s ease-out both;animation-delay:var(--ad)}
+.dwrap.can .dcube:not(.rolling){animation:lunudge 1.2s ease-in-out infinite}
+.dface{position:absolute;inset:0;background:linear-gradient(145deg,#fff 30%,#e4ddcc);border:3px solid #2b2140;border-radius:16%;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:12%;box-sizing:border-box}
+.dface i{border-radius:50%;background:#2b2140;margin:14%;box-shadow:inset 0 -2px 0 rgba(255,255,255,.25)}.dface i.r{background:#e8484b}.dface b{display:block}
+.f1{transform:translateZ(calc(var(--s)/2))}.f6{transform:rotateY(180deg) translateZ(calc(var(--s)/2))}.f3{transform:rotateY(90deg) translateZ(calc(var(--s)/2))}.f4{transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}.f2{transform:rotateX(90deg) translateZ(calc(var(--s)/2))}.f5{transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
+.dsh{position:absolute;left:12%;right:12%;bottom:-12px;height:10px;border-radius:50%;background:rgba(0,0,0,.25);filter:blur(2px)}
+@keyframes lur{0%{transform:rotateX(calc(var(--fx) - 900deg)) rotateY(calc(var(--fy) - 1080deg)) rotateZ(-260deg)}100%{transform:rotateX(var(--fx)) rotateY(var(--fy)) rotateZ(0)}}
+@keyframes luhop{0%{transform:translateY(0)}25%{transform:translateY(-28px)}50%{transform:translateY(0)}65%{transform:translateY(-10px)}80%{transform:translateY(0)}90%{transform:translateY(-5px)}100%{transform:translateY(0)}}
+@keyframes lunudge{0%,100%{transform:rotateX(var(--fx)) rotateY(var(--fy))}50%{transform:rotateX(calc(var(--fx) + 18deg)) rotateY(calc(var(--fy) + 22deg))}}
+.lring{animation:lupl 1.4s linear infinite;transform-box:fill-box;transform-origin:center}
+@media (min-width:820px){
+.lugrid{flex-direction:row;justify-content:center;align-items:center;gap:26px;min-height:calc(100vh - 90px)}
+.lubox{width:min(calc(100vh - 96px),56vw,760px);min-width:0;flex:none;margin:0}
+.luside{width:min(330px,32vw);flex:none}
+.lupls{grid-template-columns:1fr}
+.luctl{flex-direction:column;gap:8px}
+.lust{width:100%;box-sizing:border-box}
+}
+@media (max-width:819px){.luside{display:contents}.lugrid>*,.luside>*{width:100%;box-sizing:border-box}.lugrid .lubox{width:min(100%,calc(100vh - 280px),620px)}.luctl{order:-3;flex-direction:row;margin:0}.luside .xoact{order:-2;margin:0}.lubox{order:-1}.lupls{order:1}.snlog{order:2}.ludie .dwrap{margin:4px 6px 12px}.lust{font-size:15px;padding:6px}}
+.ludie.on,.ludie:hover{background:none;animation:none;box-shadow:none}
+.mid>*:not(.luwrap){zoom:var(--rz,1)}
+.xob{width:min(380px,84vw)!important}
 </style></head><body><div id="app"></div><div id="toast"></div><script>try{document.documentElement.dataset.theme=localStorage.mbTheme||'light'}catch(e){}</script><script src="/game.js"></script></body></html>
