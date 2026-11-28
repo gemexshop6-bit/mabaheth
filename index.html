@@ -212,4 +212,49 @@ button:disabled{opacity:1;cursor:default}
 @keyframes dgp{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.1)}}
 @keyframes dcpop{0%{transform:scale(.7) translateY(20px);opacity:0}100%{transform:none;opacity:1}}
 @keyframes dcpop2{0%{transform:scale(1)}45%{transform:scale(1.06)}100%{transform:scale(1)}}
+
+/* ================= إكس أو ================= */
+.xm{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:none}
+.xm svg{width:100%;height:100%;display:block}
+.xotop{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0 8px}
+.xop{display:flex;align-items:center;gap:6px;border:3px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 3px 0 var(--line);padding:5px 10px;font-size:13px;color:#2b2140}
+.xop.on{background:var(--y)}
+.xop .xm{width:22px;height:22px}
+.xop small{opacity:.7;font-size:11px}
+.xot{text-align:center;font-weight:900;font-size:16px;margin:6px 0}
+.xot.on{color:var(--v)}
+.xob{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(330px,84vw);margin:8px auto;aspect-ratio:1/1}
+.xoc{display:flex;align-items:center;justify-content:center;background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:0 4px 0 var(--line);padding:0;min-height:0;min-width:0}
+.xoc svg{width:62%;height:62%}
+.xoc:not(:disabled):active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.xoc.win{background:var(--y)}
+.xoc .xph{display:block;width:100%;height:100%}
+.xow{text-align:center;font-weight:900;font-size:19px;margin:8px 0;padding:8px;border:3px solid var(--line);border-radius:16px;background:var(--y);box-shadow:0 4px 0 var(--line)}
+.xoact{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.xoi{display:flex;gap:6px;align-items:center}
+.xoi .xm{width:34px;height:34px}
+.xowrap{padding:6px 2px}
+.dci{display:inline-flex;gap:4px;align-items:center}
+.dci .xm{width:28px;height:28px}
+.tri .xmi{display:inline-flex;width:26px;height:26px}
+.tri .xmi svg{width:100%;height:100%}
+/* ================= مقاس شاشة الدخول على الموبايل ================= */
+#app.hm{overflow-y:auto;overflow-x:hidden}
+#app.hm>.home{max-height:none;overflow:visible;flex:0 0 auto;margin:6px auto 0;padding-bottom:0}
+
+#app>.home{width:100%;box-sizing:border-box;overflow-x:hidden;padding-left:10px;padding-right:10px}
+#app .logo p{max-width:330px;margin-left:auto;margin-right:auto;line-height:1.45;font-size:14px}
+#app .promo{width:100%;max-width:340px;margin-left:auto;margin-right:auto}
+#app .panel{min-width:0;width:min(430px,calc(100% - 16px));max-width:430px;box-sizing:border-box;margin-left:auto;margin-right:auto}
+#app .panel .row{flex-wrap:wrap}
+#app .panel .row .btn{flex:1 1 calc(50% - 6px);min-width:0;white-space:normal;padding:8px 10px;font-size:14px;line-height:1.2}
+#app .panel .row .inp{flex:1 1 100%;min-width:0}
+#app .panel .row .btn.sm{flex:0 0 auto}
+#app .snc2{width:min(430px,calc(100% - 16px));max-width:430px;box-sizing:border-box;margin-left:auto;margin-right:auto}
+#app .cont,#app .dev{max-width:430px;margin-left:auto;margin-right:auto}
+@media (max-width:360px){
+  #app .panel .row .btn{flex:1 1 100%}
+  #app .logo h1{font-size:24px}
+  #app .logo p{font-size:13px}
+}
 </style></head><body><div id="app"></div><div id="toast"></div><script>try{document.documentElement.dataset.theme=localStorage.mbTheme||'light'}catch(e){}</script><script src="/game.js"></script></body></html>
