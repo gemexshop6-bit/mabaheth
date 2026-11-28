@@ -506,19 +506,20 @@ function luStart(room) {
   const ps = all.filter(p => !p.bot).concat(all.filter(p => p.bot)).slice(0, 4);
   const slots = luSlots(ps.length), pcs = {}, seats = [];
   ps.forEach((p, i) => { p.ready = false; p.score = 0; pcs[p.id] = [-1, -1, -1, -1]; seats.push({ id: p.id, name: p.name, bot: !!p.bot, slot: slots[i] }) });
-  room.lu = { order: ps.map(p => p.id), seats, pcs, turn: 0, dice: 0, rolled: false, mv: [], win: null, seq: 0, tk: 0, log: [], last: null };
+  room.lu = { hold: 0, order: ps.map(p => p.id), seats, pcs, turn: 0, dice: 0, rolled: false, mv: [], win: null, seq: 0, tk: 0, log: [], last: null };
   luLog(room, 'ليدو — يلا نبدأ! محتاج 6 عشان تطلع حجر');
   bcast(room); luSched(room);
 }
 function luSlot(lu, pid) { const s = lu.seats.find(x => x.id === pid); return s ? s.slot : 0 }
 function luMovable(lu, pid, d) {
-  const r = []; (lu.pcs[pid] || []).forEach((pos, i) => { if (pos === -1 ? d === 6 : pos + d <= 56) r.push(i) }); return r;
+  const r = []; let yard = false; (lu.pcs[pid] || []).forEach((pos, i) => { if (pos === -1) { if (d === 6 && !yard) { yard = true; r.push(i) } } else if (pos < 56 && pos + d <= 56) r.push(i) }); return r;
 }
 function luSched(room) {
   const lu = room.lu; if (!lu || lu.win || room.phase !== 'ludo') return;
   const pid = lu.order[lu.turn], p = room.players[pid], tk = ++lu.tk;
   const bot = !p || p.bot;
-  const delay = bot ? (lu.rolled ? 800 : 900) : (lu.rolled ? (lu.mv.length === 1 ? 600 : 20000) : 25000);
+  let delay = bot ? (lu.rolled ? 1700 : 900) : (lu.rolled ? (lu.mv.length === 1 ? 1500 : 20000) : 25000);
+  delay = Math.max(delay, (lu.hold || 0) - Date.now());
   setTimeout(() => { if (room.lu === lu && lu.tk === tk && !lu.win && room.phase === 'ludo') luAct(room) }, delay * LUF);
 }
 function luPick(lu, pid) {
@@ -546,12 +547,12 @@ function luAct(room) {
 }
 function luRoll(room, pid) {
   const lu = room.lu; if (!lu || lu.win || room.phase !== 'ludo') return;
-  if (lu.order[lu.turn] !== pid || lu.rolled) return;
+  if (lu.order[lu.turn] !== pid || lu.rolled || Date.now() < (lu.hold || 0) - 100) return;
   const p = room.players[pid], d = 1 + Math.floor(Math.random() * 6);
   lu.dice = d; lu.rolled = true; lu.seq++; lu.mv = luMovable(lu, pid, d);
   luLog(room, (p ? p.name : '') + ' رمى ' + d);
   bcast(room);
-  if (!lu.mv.length) { const tk = ++lu.tk; setTimeout(() => { if (room.lu === lu && lu.tk === tk && !lu.win) luNext(room, false) }, 1200 * LUF); return }
+  if (!lu.mv.length) { const tk = ++lu.tk; setTimeout(() => { if (room.lu === lu && lu.tk === tk && !lu.win) luNext(room, false) }, 1900 * LUF); return }
   luSched(room);
 }
 function luMove(room, pid, pi) {
@@ -567,6 +568,7 @@ function luMove(room, pid, pi) {
     }
   }
   lu.last = { id: pid, pi, to: np };
+  lu.hold = Date.now() + ((from === -1 ? 1 : d) * 170 + 500) * LUF;
   if (np === 56) luLog(room, (p ? p.name : '') + ' وصّل حجر للبيت');
   if (pcs.every(x => x === 56)) { lu.win = pid; luLog(room, (p ? p.name : '') + ' كسب!'); bcast(room); return }
   luNext(room, d === 6 || cap);
