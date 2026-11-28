@@ -136,7 +136,7 @@ function xoBody() {
   }
   var st, act;
   if (xo.win) {
-    st = '<div class="xow">' + (xo.win === 'draw' ? '🤝 تعادل!' : '🏆 ' + esc(pl(xo.win).name) + ' كسب!') + '</div>';
+    st = '<div class="xow">' + (xo.win === 'draw' ? 'تعادل!' : '🏆 ' + esc(pl(xo.win).name) + ' كسب!') + '</div>';
     act = '<button class="btn t big2" onclick="xoCardOpen()">كارت النتيجة (صورة)</button><button class="btn big2" onclick="xoShare()">📲 شارك نتيجتك</button>' + (host ? '<button class="btn y big2" onclick="send({t:\'xore\'})">🔄 العبوا تاني</button>' : '<p class="mut">مستني الهوست يبدأ جولة جديدة</p>');
   } else if (my) { st = '<div class="xot on">دورك — إنت ' + xoMarkOf(me) + '</div>'; act = '<p class="mut" style="text-align:center">دوس على أي خانة فاضية</p>' }
   else { st = '<div class="xot">دور ' + esc(pl(xo.order[xo.turn]).name) + ' — ' + xoMarkOf(xo.order[xo.turn]) + '</div>'; act = '<p class="mut" style="text-align:center">استنى دورك</p>' }
