@@ -1007,7 +1007,7 @@ function frInv(h, b) { fapi('inv', { h: h, rm: S && S.code }).then(function (j) 
 setTimeout(fpoll, 2500); setInterval(fpoll, 10000);
 
 /* ================= ليدو ================= */
-var LUC = ['#FF5E5B', '#2FBF71', '#FFC83D', '#4D8DFF'], LUCN = ['أحمر', 'أخضر', 'أصفر', 'أزرق'], LUBOOT = null, LUWIN = 0;
+var LUC = ['#E8484B', '#2DB36B', '#FFC22E', '#3E7BFA'], LUCD = ['#a82a2d', '#1c7f48', '#c78d00', '#2553b8'], LUCN = ['أحمر', 'أخضر', 'أصفر', 'أزرق'], LUBOOT = null, LUWIN = 0;
 var LUP = (function () {
   var s = [], c, r; function a(x, y) { s.push([x, y]) }
   for (c = 1; c <= 5; c++) a(c, 6); for (r = 5; r >= 0; r--) a(6, r); a(7, 0); a(8, 0);
@@ -1016,73 +1016,127 @@ var LUP = (function () {
   for (r = 13; r >= 9; r--) a(6, r); for (c = 5; c >= 0; c--) a(c, 8); a(0, 7); a(0, 6);
   return s
 })();
-var LUH = [[1, 7], [2, 7], [3, 7], [4, 7], [5, 7]], LUHS = [
+var LUHS = [
   [[1, 7], [2, 7], [3, 7], [4, 7], [5, 7]], [[7, 1], [7, 2], [7, 3], [7, 4], [7, 5]],
   [[13, 7], [12, 7], [11, 7], [10, 7], [9, 7]], [[7, 13], [7, 12], [7, 11], [7, 10], [7, 9]]];
 var LUY = [[0, 0], [9, 0], [9, 9], [0, 9]], LUYS = [[2, 2], [4, 2], [2, 4], [4, 4]], LUSAFE = [0, 8, 13, 21, 26, 34, 39, 47];
+var LUD = {}, LUDT = null, LUDV = 1, LURK = '', LURT = 0, LUCODE = '';
 function luXY(slot, pos, pi) {
   if (pos < 0) return [LUY[slot][0] + LUYS[pi][0], LUY[slot][1] + LUYS[pi][1]];
   if (pos <= 50) { var q = LUP[(slot * 13 + pos) % 52]; return [q[0] + .5, q[1] + .5] }
   if (pos <= 55) { var h = LUHS[slot][pos - 51]; return [h[0] + .5, h[1] + .5] }
-  var o = [[-.55, -.55], [.55, -.55], [-.55, .55], [.55, .55]][slot]; return [7.5 + o[0], 7.5 + o[1]]
+  var o = [[-.6, -.6], [.6, -.6], [-.6, .6], [.6, .6]][slot]; return [7.5 + o[0] * .8, 7.5 + o[1] * .8]
 }
-function luDie(v, on) {
-  var P = { 1: [[5, 5]], 2: [[2.8, 2.8], [7.2, 7.2]], 3: [[2.8, 2.8], [5, 5], [7.2, 7.2]], 4: [[2.8, 2.8], [7.2, 2.8], [2.8, 7.2], [7.2, 7.2]], 5: [[2.8, 2.8], [7.2, 2.8], [5, 5], [2.8, 7.2], [7.2, 7.2]], 6: [[2.8, 2.5], [7.2, 2.5], [2.8, 5], [7.2, 5], [2.8, 7.5], [7.2, 7.5]] };
-  var d = (P[v] || []).map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="1.05" fill="#2b2140"/>' }).join('');
-  return '<svg viewBox="0 0 10 10" aria-hidden="true"><rect x=".6" y=".6" width="8.8" height="8.8" rx="2.2" fill="#fff" stroke="#2b2140" stroke-width=".7"/>' + (v ? d : '<path d="M3.6 3.8q0-1.6 1.4-1.6t1.4 1.4q0 .9-1 1.4-.4.3-.4.9M5 7.1v.1" fill="none" stroke="#2b2140" stroke-width=".9" stroke-linecap="round"/>') + '</svg>'
+var LUPIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+var LUFR = { 1: [0, 0], 6: [0, 180], 3: [0, -90], 4: [0, 90], 2: [-90, 0], 5: [90, 0] };
+function luCube(v, ms, can, size) {
+  var f = LUFR[v] || LUFR[1], faces = '';
+  for (var n = 1; n <= 6; n++) { var pp = LUPIPS[n], g = ''; for (var k = 0; k < 9; k++) g += pp.indexOf(k) >= 0 ? '<i' + (n === 1 ? ' class="r"' : '') + '></i>' : '<b></b>'; faces += '<div class="dface f' + n + '">' + g + '</div>' }
+  var rolling = ms < 1000, st = '--s:' + size + 'px;--fx:' + f[0] + 'deg;--fy:' + f[1] + 'deg;--ad:-' + Math.max(0, ms) + 'ms';
+  return '<div class="dwrap' + (rolling ? ' rolling' : '') + (can ? ' can' : '') + '" style="' + st + '"><div class="dcube' + (rolling ? ' rolling' : '') + '">' + faces + '</div><div class="dsh"></div></div>'
+}
+function luPawn(col, dark, num) {
+  return '<ellipse cx="0" cy=".3" rx=".34" ry=".11" fill="#000" opacity=".28"/><path d="M-.3 .27Q-.27 -.03 -.11 -.1L.11 -.1Q.27 -.03 .3 .27Z" fill="' + col + '" stroke="#2b2140" stroke-width=".07" stroke-linejoin="round"/><circle cx="0" cy="-.2" r=".2" fill="' + col + '" stroke="#2b2140" stroke-width=".07"/><ellipse cx="-.07" cy="-.27" rx=".07" ry=".05" fill="#fff" opacity=".6"/>' + (num ? '<text y=".2" text-anchor="middle" font-size=".26" font-weight="900" fill="#fff" stroke="#2b2140" stroke-width=".04" paint-order="stroke" font-family="Cairo,sans-serif">' + num + '</text>' : '')
 }
 function luBoard(lu, me, can) {
   var used = {}; lu.seats.forEach(function (s) { used[s.slot] = s });
-  var g = '<rect x="0" y="0" width="15" height="15" rx=".6" fill="#fffdf6" stroke="#2b2140" stroke-width=".18"/>';
+  var g = '<rect x="-.35" y="-.35" width="15.7" height="15.7" rx="1.2" fill="#2b2140"/><rect x="0" y="0" width="15" height="15" rx=".7" fill="#fff8e6"/>';
   for (var sl = 0; sl < 4; sl++) {
-    var u = !!used[sl], x = LUY[sl][0], y = LUY[sl][1], col = u ? LUC[sl] : '#d9d4c7';
-    g += '<rect x="' + x + '" y="' + y + '" width="6" height="6" fill="' + col + '" stroke="#2b2140" stroke-width=".14"/>';
-    g += '<rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="4" height="4" rx=".7" fill="#fff" stroke="#2b2140" stroke-width=".1"/>';
-    for (var k = 0; k < 4; k++) g += '<circle cx="' + (x + LUYS[k][0]) + '" cy="' + (y + LUYS[k][1]) + '" r=".42" fill="' + (u ? LUC[sl] : '#d9d4c7') + '" opacity=".35"/>'
+    var u = !!used[sl], x = LUY[sl][0], y = LUY[sl][1], col = u ? LUC[sl] : '#cfc9bb';
+    g += '<rect x="' + x + '" y="' + y + '" width="6" height="6" fill="' + col + '"/>';
+    g += '<rect x="' + (x + .9) + '" y="' + (y + .9) + '" width="4.2" height="4.2" rx=".9" fill="#fff" stroke="#2b2140" stroke-width=".1" opacity=".95"/>';
+    for (var k = 0; k < 4; k++) g += '<circle cx="' + (x + LUYS[k][0]) + '" cy="' + (y + LUYS[k][1]) + '" r=".5" fill="' + col + '" opacity=".28"/>'
   }
   LUP.forEach(function (c, i) {
     var st = i % 13 === 0 ? (i / 13) : -1, fill = st >= 0 && used[st] ? LUC[st] : (st >= 0 ? '#d9d4c7' : '#fff');
-    g += '<rect x="' + c[0] + '" y="' + c[1] + '" width="1" height="1" fill="' + fill + '" stroke="#2b2140" stroke-width=".08"/>';
-    if (LUSAFE.indexOf(i) >= 0 && st < 0) g += '<path d="M' + (c[0] + .5) + ' ' + (c[1] + .2) + 'L' + (c[0] + .62) + ' ' + (c[1] + .42) + 'L' + (c[0] + .86) + ' ' + (c[1] + .46) + 'L' + (c[0] + .68) + ' ' + (c[1] + .62) + 'L' + (c[0] + .72) + ' ' + (c[1] + .86) + 'L' + (c[0] + .5) + ' ' + (c[1] + .74) + 'L' + (c[0] + .28) + ' ' + (c[1] + .86) + 'L' + (c[0] + .32) + ' ' + (c[1] + .62) + 'L' + (c[0] + .14) + ' ' + (c[1] + .46) + 'L' + (c[0] + .38) + ' ' + (c[1] + .42) + 'Z" fill="#b9b2a2"/>'
+    g += '<rect x="' + (c[0] + .03) + '" y="' + (c[1] + .03) + '" width=".94" height=".94" rx=".12" fill="' + fill + '" stroke="#2b2140" stroke-width=".07"/>';
+    if (LUSAFE.indexOf(i) >= 0 && st < 0) { var cx = c[0] + .5, cy = c[1] + .5, p = ''; for (var q = 0; q < 10; q++) { var rr = q % 2 ? .13 : .31, an = -Math.PI / 2 + q * Math.PI / 5; p += (q ? 'L' : 'M') + (cx + rr * Math.cos(an)).toFixed(2) + ' ' + (cy + rr * Math.sin(an)).toFixed(2) } g += '<path d="' + p + 'Z" fill="#f0b429" stroke="#2b2140" stroke-width=".04"/>' }
+    if (st >= 0 && used[st]) g += '<circle cx="' + (c[0] + .5) + '" cy="' + (c[1] + .5) + '" r=".22" fill="#fff" opacity=".7"/>'
   });
-  for (sl = 0; sl < 4; sl++) LUHS[sl].forEach(function (c) { g += '<rect x="' + c[0] + '" y="' + c[1] + '" width="1" height="1" fill="' + (used[sl] ? LUC[sl] : '#d9d4c7') + '" stroke="#2b2140" stroke-width=".08" opacity=".9"/>' });
-  var T = [[6, 6, 9, 6, 7.5, 7.5], [9, 6, 9, 9, 7.5, 7.5], [9, 9, 6, 9, 7.5, 7.5], [6, 9, 6, 6, 7.5, 7.5]], TS = [0, 1, 2, 3];
-  g += '<polygon points="6,6 7.5,7.5 6,9" fill="' + (used[0] ? LUC[0] : '#d9d4c7') + '" stroke="#2b2140" stroke-width=".08"/><polygon points="6,6 9,6 7.5,7.5" fill="' + (used[1] ? LUC[1] : '#d9d4c7') + '" stroke="#2b2140" stroke-width=".08"/><polygon points="9,6 9,9 7.5,7.5" fill="' + (used[2] ? LUC[2] : '#d9d4c7') + '" stroke="#2b2140" stroke-width=".08"/><polygon points="6,9 9,9 7.5,7.5" fill="' + (used[3] ? LUC[3] : '#d9d4c7') + '" stroke="#2b2140" stroke-width=".08"/>';
-  var cnt = {}, pcs = '';
+  for (sl = 0; sl < 4; sl++) LUHS[sl].forEach(function (c) { g += '<rect x="' + (c[0] + .03) + '" y="' + (c[1] + .03) + '" width=".94" height=".94" rx=".12" fill="' + (used[sl] ? LUC[sl] : '#d9d4c7') + '" stroke="#2b2140" stroke-width=".07"/>' });
+  g += '<polygon points="6,6 7.5,7.5 6,9" fill="' + (used[0] ? LUC[0] : '#d9d4c7') + '"/><polygon points="6,6 9,6 7.5,7.5" fill="' + (used[1] ? LUC[1] : '#d9d4c7') + '"/><polygon points="9,6 9,9 7.5,7.5" fill="' + (used[2] ? LUC[2] : '#d9d4c7') + '"/><polygon points="6,9 9,9 7.5,7.5" fill="' + (used[3] ? LUC[3] : '#d9d4c7') + '"/><path d="M6 6L9 9M9 6L6 9M6 6h3v3h-3z" fill="none" stroke="#2b2140" stroke-width=".07"/>';
+  var cnt = {}, list = [];
   lu.seats.forEach(function (s) {
-    (lu.pcs[s.id] || []).forEach(function (pos, pi) {
+    (lu.pcs[s.id] || []).forEach(function (act, pi) {
+      var pos = LUD[s.id + ':' + pi]; if (pos === undefined) pos = act;
       var xy = luXY(s.slot, pos, pi), key = pos < 0 ? 'y' + s.slot + pi : Math.round(xy[0] * 10) + ',' + Math.round(xy[1] * 10);
-      var n = cnt[key] = (cnt[key] || 0) + 1, dx = (n - 1) * .22 - (n > 1 ? .11 : 0), dy = (n - 1) * -.1;
-      var mine = s.id === me, canp = can && mine && lu.mv.indexOf(pi) >= 0, last = lu.last && lu.last.id === s.id && lu.last.pi === pi;
-      pcs += '<g class="lup' + (canp ? ' can' : '') + '" transform="translate(' + (xy[0] + dx).toFixed(2) + ' ' + (xy[1] + dy).toFixed(2) + ')"' + (canp ? ' onclick="send({t:\'lmove\',pi:' + pi + '})"' : '') + '>' +
-        (canp ? '<circle r=".62" fill="none" stroke="#2b2140" stroke-width=".12" stroke-dasharray=".25 .2" class="lring"/>' : '') +
-        (last ? '<circle r=".6" fill="none" stroke="#fff" stroke-width=".1"/>' : '') +
-        '<circle r=".4" fill="' + LUC[s.slot] + '" stroke="#2b2140" stroke-width=".11"/><circle cx="-.1" cy="-.12" r=".14" fill="#fff" opacity=".55"/>' + (canp ? '<circle r=".62" fill="transparent"/>' : '') + '</g>'
+      var n = cnt[key] = (cnt[key] || 0) + 1;
+      list.push({ s: s, pi: pi, xy: xy, n: n, pos: pos })
     })
   });
-  return '<svg class="lubd" viewBox="0 0 15 15" role="img" aria-label="لوح ليدو">' + g + pcs + '</svg>'
+  list.sort(function (a, b) { return a.xy[1] - b.xy[1] });
+  var pcs = '';
+  list.forEach(function (o) {
+    var s = o.s, mine = s.id === me, canp = can && mine && lu.mv.indexOf(o.pi) >= 0, dx = (o.n - 1) * .24 - (o.n > 1 ? .1 : 0), sc = o.pos === 56 ? .62 : 1;
+    pcs += '<g class="lup' + (canp ? ' can' : '') + '" transform="translate(' + (o.xy[0] + dx).toFixed(2) + ' ' + (o.xy[1] - (o.n - 1) * .08).toFixed(2) + ') scale(' + (sc * 1.08) + ')"' + (canp ? ' onclick="send({t:\'lmove\',pi:' + o.pi + '})"' : '') + '>' +
+      (canp ? '<circle r=".62" fill="#fff" opacity=".55"/><circle r=".66" fill="none" stroke="#2b2140" stroke-width=".1" stroke-dasharray=".28 .2" class="lring"/>' : '') +
+      luPawn(LUC[s.slot], LUCD[s.slot], canp ? o.pi + 1 : 0) + (canp ? '<circle r=".7" fill="transparent"/>' : '') + '</g>'
+  });
+  return '<svg class="lubd" viewBox="-.35 -.35 15.7 15.7" role="img" aria-label="لوح ليدو">' + g + pcs + '</svg>'
+}
+function luSfxRoll() { try { for (var i = 0; i < 9; i++) tone(150 + Math.random() * 260, .05, 'square', .05, i * .1); tone(95, .16, 'sine', .22, .92); tone(70, .12, 'sine', .18, 1.0) } catch (e) { } }
+function luTick() {
+  var lu = S && S.lu; if (!lu) { LUDT = null; return }
+  var moving = false, caps = [], any = false;
+  lu.seats.forEach(function (s) {
+    (lu.pcs[s.id] || []).forEach(function (a, pi) {
+      var k = s.id + ':' + pi, d = LUD[k]; if (d === undefined) { LUD[k] = a; return }
+      if (d === a) return; any = true;
+      if (a < 0) { caps.push(k); return }
+      if (d < 0) { LUD[k] = 0; moving = true } else if (d < a) { LUD[k] = d + 1; moving = true } else LUD[k] = a;
+      try { tone(480 + (LUD[k] % 12) * 28, .05, 'triangle', .1) } catch (e) { }
+      if (LUD[k] === 56) { try { SFX.win() } catch (e) { } }
+    })
+  });
+  if (!moving && caps.length) { caps.forEach(function (k) { LUD[k] = -1 }); try { SFX.bad() } catch (e) { } any = true }
+  var el = document.querySelector('.lubox'); if (el) el.innerHTML = luBoard(lu, S.you, luCan(lu, S.you));
+  if (!any && !moving && !caps.length) { clearInterval(LUDT); LUDT = null; render() }
+}
+function luAnimating() {
+  var lu = S && S.lu; if (!lu) return false;
+  return lu.seats.some(function (s) { return (lu.pcs[s.id] || []).some(function (a, pi) { var d = LUD[s.id + ':' + pi]; return d !== undefined && d !== a }) })
+}
+function luCan(lu, me) { return lu.order[lu.turn] === me && lu.rolled && !lu.win && lu.mv.length > 1 && Date.now() - LURT > 1000 && !luAnimating() }
+function luSync() {
+  var lu = S.lu; if (LUCODE !== S.code + ':' + lu.order.join()) { LUCODE = S.code + ':' + lu.order.join(); LUD = {}; LURK = ''; }
+  lu.seats.forEach(function (s) { (lu.pcs[s.id] || []).forEach(function (a, pi) { if (LUD[s.id + ':' + pi] === undefined) LUD[s.id + ':' + pi] = a }) });
+  var needs = luAnimating();
+  if (needs && !LUDT) LUDT = setInterval(luTick, 170);
+  if (lu.dice) LUDV = lu.dice;
+  var key = lu.rolled ? S.code + ':' + lu.seq : '';
+  if (key && key !== LURK) { LURK = key; LURT = Date.now(); luSfxRoll(); setTimeout(function () { try { if (S && S.lu) render() } catch (e) { } }, 1050) }
 }
 function luWho(s) {
-  var lu = S.lu, on = lu.order[lu.turn] === s.id && !lu.win, done = (lu.pcs[s.id] || []).filter(function (x) { return x === 56 }).length, p = pl(s.id) || {};
-  return '<div class="xop' + (on ? ' on' : '') + '"><i class="ludot" style="background:' + LUC[s.slot] + '"></i><b' + (s.id === S.you ? ' style="text-decoration:underline"' : '') + '>' + esc(s.name) + '</b>' + (done ? '<small>' + done + '</small>' : '') + '</div>'
+  var lu = S.lu, on = lu.order[lu.turn] === s.id && !lu.win, done = (lu.pcs[s.id] || []).filter(function (x) { return x === 56 }).length, dots = '';
+  for (var i = 0; i < 4; i++) dots += '<u class="' + (i < done ? 'f' : '') + '" style="' + (i < done ? 'background:' + LUC[s.slot] : '') + '"></u>';
+  return '<div class="lupl' + (on ? ' on' : '') + '" style="--c:' + LUC[s.slot] + '"><i class="ludot" style="background:' + LUC[s.slot] + '"></i><b>' + esc(s.name) + (s.id === S.you ? ' (إنت)' : '') + '</b><span class="lud">' + dots + '</span></div>'
 }
 function ludoBody() {
   var lu = S.lu, me = S.you, host = S.host === S.you;
   if (!lu) return '<div class="lob"><p class="mut">لحظة...</p></div>';
-  var cur = lu.order[lu.turn], my = cur === me && !lu.win, can = my && lu.rolled && lu.mv.length > 1, st, act = '';
-  var cs = lu.seats.filter(function (s) { return s.id === cur })[0];
+  luSync();
+  var cur = lu.order[lu.turn], my = cur === me && !lu.win, ms = Date.now() - LURT, rollDone = ms >= 1000, anim = luAnimating();
+  var cs = lu.seats.filter(function (s) { return s.id === cur })[0], st, act = '', canRoll = my && !lu.rolled && !anim;
   if (lu.win) {
     var w = lu.seats.filter(function (s) { return s.id === lu.win })[0];
-    st = '<div class="xow">' + (w ? 'كسب: ' + esc(w.name) + (lu.win === me ? ' — مبروك!' : '') : 'خلصت') + '</div>';
-    act = (host ? '<button class="btn y big2" onclick="send({t:\'lre\'})">العبوا تاني</button><button class="btn big2" onclick="send({t:\'tolobby\'})">رجوع للوبي</button>' : '<p class="mut" style="text-align:center">مستني الهوست يبدأ جولة جديدة</p>')
-  } else if (my && !lu.rolled) { st = '<div class="xot on">دورك — ارمي النرد</div>' }
-  else if (my && lu.rolled && lu.mv.length > 1) { st = '<div class="xot on">اختار الحجر اللي هتحركه</div>' }
-  else if (my && lu.rolled) { st = '<div class="xot on">طلع ' + lu.dice + (lu.mv.length ? '' : ' — مفيش حركة') + '</div>' }
-  else { st = '<div class="xot">دور ' + esc(cs ? cs.name : '') + (lu.rolled ? ' — طلع ' + lu.dice : '') + '</div>' }
-  var dieBtn = '<button class="ludie' + (my && !lu.rolled && !lu.win ? ' on' : '') + '"' + (my && !lu.rolled && !lu.win ? ' onclick="send({t:\'ldice\'})"' : ' disabled') + ' aria-label="النرد">' + luDie(lu.dice, my) + '<span>' + (my && !lu.rolled && !lu.win ? 'ارمي' : (lu.dice ? '' : '')) + '</span></button>';
+    st = '<div class="lust win">' + (w ? 'كسب: ' + esc(w.name) + (lu.win === me ? ' — مبروك!' : '') : 'خلصت') + '</div>';
+    act = host ? '<button class="btn y big2" onclick="send({t:\'lre\'})">العبوا تاني</button><button class="btn big2" onclick="send({t:\'tolobby\'})">رجوع للوبي</button>' : '<p class="mut" style="text-align:center">مستني الهوست يبدأ جولة جديدة</p>'
+  } else if (!lu.rolled) { st = my ? '<div class="lust on">دورك — دوس على النرد وارمي</div>' : '<div class="lust">دور ' + esc(cs ? cs.name : '') + '</div>' }
+  else if (!rollDone) { st = '<div class="lust">النرد بيلف...</div>' }
+  else if (my && lu.mv.length > 1) {
+    st = '<div class="lust on">طلع ' + arN(lu.dice) + ' — اختار</div>';
+    if (!anim) act = lu.mv.map(function (pi) { var pos = lu.pcs[me][pi]; return '<button class="btn ' + (pos < 0 ? 'y' : 't') + ' big2 luch" onclick="send({t:\'lmove\',pi:' + pi + '})"><i class="ludot" style="background:' + LUC[luSlotOf(me)] + '"></i> ' + (pos < 0 ? 'نزّل حجر جديد' : 'حرّك حجر ' + arN(pi + 1)) + '</button>' }).join('')
+  }
+  else if (my && lu.mv.length === 1) { st = '<div class="lust on">طلع ' + arN(lu.dice) + (lu.pcs[me][lu.mv[0]] < 0 ? ' — حجر جديد نازل' : ' — بيتحرك') + '</div>' }
+  else if (lu.mv.length === 0) { st = '<div class="lust">' + (my ? 'طلع ' + arN(lu.dice) + ' — مفيش حركة' : esc(cs ? cs.name : '') + ' طلع ' + arN(lu.dice) + ' — مفيش حركة') + '</div>' }
+  else { st = '<div class="lust">' + esc(cs ? cs.name : '') + ' طلع ' + arN(lu.dice) + '</div>' }
+  var size = window.innerWidth < 820 ? 54 : Math.max(64, Math.min(92, Math.round(window.innerHeight * .13)));
+  var die = '<button class="ludie' + (canRoll ? ' on' : '') + '"' + (canRoll ? ' onclick="luRollClick()"' : ' disabled') + ' aria-label="النرد">' + luCube(LUDV, lu.rolled ? ms : 2000, canRoll, size) + (canRoll ? '<span class="lutap">ارمي</span>' : '') + '</button>';
   var log = (lu.log || []).slice(-2).map(function (t) { return '<div class="snl">' + esc(t) + '</div>' }).join('');
-  return '<div class="xowrap luwrap"><div class="xotop lutop">' + lu.seats.map(luWho).join('') + '</div><div class="lustat">' + dieBtn + st + '</div>' + (lu.win ? '<div class="xoact">' + act + '</div>' : '') + '<div class="lubox">' + luBoard(lu, me, can || (my && lu.rolled && lu.mv.length === 1)) + '</div>' + (lu.win ? '' : '<div class="xoact">' + act + '</div>') + '<div class="snlog">' + log + '</div></div>'
+  return '<div class="xowrap luwrap"><div class="lugrid"><div class="lubox">' + luBoard(lu, me, luCan(lu, me)) + '</div><div class="luside"><div class="lupls">' + lu.seats.map(luWho).join('') + '</div><div class="luctl">' + die + st + '</div><div class="xoact">' + act + '</div><div class="snlog">' + log + '</div></div></div></div>'
 }
+function luSlotOf(id) { var s = S.lu.seats.filter(function (x) { return x.id === id })[0]; return s ? s.slot : 0 }
+function luRollClick() { send({ t: 'ldice' }) }
 function ludoLobby() {
   var host = S.host === S.you, n = S.players.length;
   return '<div class="lob"><div class="card"><h3>ليدو • كود الغرفة <span class="code">' + S.code + '</span></h3>'
@@ -1107,8 +1161,8 @@ function ludoOpen() {
     '<div class="row"><button class="btn" onclick="ludoClose()">قفل</button></div></div>';
   document.body.appendChild(d)
 }
-function ludoSolo(n) { ludoClose(); LUBOOT = { n: n, step: 0 }; mk() }
-function ludoRoom() { ludoClose(); LUBOOT = { n: 0, step: 0 }; mk() }
+function ludoSolo(n) { if (window.innerWidth < 820) side = false; ludoClose(); LUBOOT = { n: n, step: 0 }; mk() }
+function ludoRoom() { if (window.innerWidth < 820) side = false; ludoClose(); LUBOOT = { n: 0, step: 0 }; mk() }
 function ludoBoot() {
   if (!LUBOOT || !S || S.phase !== 'lobby' || S.host !== S.you) return;
   var st = LUBOOT;
@@ -1126,3 +1180,6 @@ function ludoWin() {
   if (S.lu.win === S.you) { try { SFX.win() } catch (e) { } confetti(); setTimeout(confetti, 400) }
   if (window.LUK !== k) { window.LUK = k; matchEnd('ludo', S.lu.win === S.you, 0); sendProf() }
 }
+
+function rzFit() { var W = window.innerWidth, H = window.innerHeight, z = 1; if (W >= 1000) z = Math.max(1.2, Math.min(1.55, H / 520)); else if (W >= 600) z = 1.2; else if (W >= 380) z = 1.08; document.documentElement.style.setProperty('--rz', z) }
+rzFit(); window.addEventListener('resize', rzFit);
