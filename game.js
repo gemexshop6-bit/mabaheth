@@ -51,12 +51,12 @@ const pl = id => S.players.find(p => p.id === id) || { name: '؟', score: 0 };
 // ---------- home
 function home() {
   S = null; const iv = inv || '';
-  A.innerHTML = `<div class="home"><div class="logo"><div class="big">🎭</div><h1>لمّة</h1><p>اعمل غرفة وكمّلوا ماتش تلات ألعاب: اعرف مين معايا والجاسوس والمبارزة</p><div class="promo" aria-hidden="true"><div class="sl s1"><div class="tx"><b>استمتع إنت وأصحابك</b><small>افتح غرفة وادعي شلتك والعبوا مع بعض</small></div><div class="faces"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#fff" stroke="#2b2140" stroke-width="3"/><circle cx="14" cy="17" r="2.6" fill="#2b2140"/><circle cx="26" cy="17" r="2.6" fill="#2b2140"/><path d="M11 25Q20 34 29 25" fill="none" stroke="#2b2140" stroke-width="3" stroke-linecap="round"/></svg><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#FF6B9D" stroke="#2b2140" stroke-width="3"/><path d="M10 17l7-2M30 17l-7-2" fill="none" stroke="#2b2140" stroke-width="3" stroke-linecap="round"/><path d="M10 25Q20 38 30 25z" fill="#fff" stroke="#2b2140" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#2EC4B6" stroke="#2b2140" stroke-width="3"/><circle cx="14" cy="17" r="2.6" fill="#2b2140"/><circle cx="26" cy="17" r="2.6" fill="#2b2140"/><path d="M11 25Q20 34 29 25" fill="none" stroke="#2b2140" stroke-width="3" stroke-linecap="round"/></svg><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#fff" stroke="#2b2140" stroke-width="3"/><path d="M7 15h26v6H7z" fill="#2b2140"/><path d="M11 25Q20 34 29 25" fill="none" stroke="#2b2140" stroke-width="3" stroke-linecap="round"/></svg></div></div><div class="sl s2"><div class="tx"><span class="soon">جديد 🔥</span><b>المبارزة: تحدي الأسئلة</b><small>واحد يسأل وواحد يجاوب بصوته، والفايز يكمل لحد البطل</small></div><div class="sw">⚔️</div></div><div class="sl s3"><div class="tx"><b>أربع ألعاب في غرفة واحدة</b><small>اعرف مين معايا • الجاسوس • المبارزة • السلم والتعبان</small></div><div class="tri"><span>🎭</span><span>🕵️</span><span>⚔️</span><span>⬆</span></div></div><div class="sl s4"><div class="tx"><b>السلم والتعبان</b><small>ارمِ الزهر، خد سلم، ابعد عن التعبان، وأول واحد يوصل ١٠٠ يكسب</small></div><div class="sd4"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="11" y="4" width="4" height="32" rx="2" fill="#fff" stroke="#2b2140" stroke-width="2.6"/><rect x="25" y="4" width="4" height="32" rx="2" fill="#fff" stroke="#2b2140" stroke-width="2.6"/><path d="M13 12h14M13 20h14M13 28h14" stroke="#2b2140" stroke-width="2.6" stroke-linecap="round"/></svg><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="6" width="28" height="28" rx="8" fill="#FFD75E" stroke="#2b2140" stroke-width="2.6"/><circle cx="15" cy="15" r="2.6" fill="#2b2140"/><circle cx="25" cy="15" r="2.6" fill="#2b2140"/><circle cx="20" cy="20" r="2.6" fill="#2b2140"/><circle cx="15" cy="25" r="2.6" fill="#2b2140"/><circle cx="25" cy="25" r="2.6" fill="#2b2140"/></svg></div></div></div></div>
+  A.innerHTML = `<div class="home"><div class="logo"><div class="big">🎭</div><h1>لمّة</h1><p>اعمل غرفة وكمّلوا ماتش أربع ألعاب: اعرف مين معايا والجاسوس والمبارزة وإكس أو</p><div class="promo" aria-hidden="true"><div class="sl s1"><div class="tx"><b>استمتع إنت وأصحابك</b><small>افتح غرفة وادعي شلتك والعبوا مع بعض</small></div><div class="faces"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#fff" stroke="#2b2140" stroke-width="3"/><circle cx="14" cy="17" r="2.6" fill="#2b2140"/><circle cx="26" cy="17" r="2.6" fill="#2b2140"/><path d="M11 25Q20 34 29 25" fill="none" stroke="#2b2140" stroke-width="3" stroke-linecap="round"/></svg><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#FF6B9D" stroke="#2b2140" stroke-width="3"/><path d="M10 17l7-2M30 17l-7-2" fill="none" stroke="#2b2140" stroke-width="3" stroke-linecap="round"/><path d="M10 25Q20 38 30 25z" fill="#fff" stroke="#2b2140" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#2EC4B6" stroke="#2b2140" stroke-width="3"/><circle cx="14" cy="17" r="2.6" fill="#2b2140"/><circle cx="26" cy="17" r="2.6" fill="#2b2140"/><path d="M11 25Q20 34 29 25" fill="none" stroke="#2b2140" stroke-width="3" stroke-linecap="round"/></svg><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#fff" stroke="#2b2140" stroke-width="3"/><path d="M7 15h26v6H7z" fill="#2b2140"/><path d="M11 25Q20 34 29 25" fill="none" stroke="#2b2140" stroke-width="3" stroke-linecap="round"/></svg></div></div><div class="sl s2"><div class="tx"><span class="soon">جديد 🔥</span><b>المبارزة: تحدي الأسئلة</b><small>واحد يسأل وواحد يجاوب بصوته، والفايز يكمل لحد البطل</small></div><div class="sw">⚔️</div></div><div class="sl s3"><div class="tx"><b>أربع ألعاب في غرفة واحدة</b><small>اعرف مين معايا • الجاسوس • المبارزة • إكس أو</small></div><div class="tri"><span>🎭</span><span>🕵️</span><span>⚔️</span><span class="xmi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="#2b2140" stroke-width="3.4" stroke-linecap="round"/><circle cx="12" cy="12" r="9.4" fill="none" stroke="#2b2140" stroke-width="2.6"/></svg></span></div></div><div class="sl s4"><div class="tx"><b>إكس أو</b><small>٣×٣ — تلاتة في صف وتكسب. العب مع بوت بدرجة صعوبة أو مع صاحبك</small></div><div class="sd4"><span class="xm mX"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9.5 9.5l21 21M30.5 9.5l-21 21" fill="none" stroke="#7B5CFF" stroke-width="7" stroke-linecap="round"/></svg></span><span class="xm mO"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="12.5" fill="none" stroke="#0FA3A3" stroke-width="7"/></svg></span></div></div></div></div></div>
   <div class="panel">${iv ? `<div class="inv">📩 اتدعيت لغرفة <b>${esc(iv)}</b>، اكتب اسمك وادخل</div>` : ''}<input id="nm" class="inp" maxlength="20" placeholder="اسمك" value="${esc(myname)}">
   ${iv ? '' : `<div class="row"><button class="btn y" onclick="mk()">🎉 اعمل غرفة</button></div>`}
   <div class="row"><input id="cd" class="inp" inputmode="numeric" maxlength="4" placeholder="كود الغرفة" value="${esc(iv)}"><button class="btn t" onclick="jn()">ادخل غرفة</button></div>
   <div id="rl" class="rl"></div>
-  <div class="row"><button class="btn p" onclick="helpOpen()">📖 إزاي تلعب</button><button class="btn" onclick="stOpen()">إحصائياتي</button><button class="btn" onclick="fsToggle()">⛶ ملء الشاشة</button><button class="btn" onclick="theme()">${document.documentElement.dataset.theme==='dark'?'☀️ فاتح':'🌙 غامق'}</button></div></div><div class="snc2" onclick="snOpen()"><span class="e"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7.6" y="3" width="3.6" height="26" rx="1.8" fill="#fff" stroke="#2b2140" stroke-width="2.4"/><rect x="20.8" y="3" width="3.6" height="26" rx="1.8" fill="#fff" stroke="#2b2140" stroke-width="2.4"/><path d="M9.8 9.5h12.4M9.8 16h12.4M9.8 22.5h12.4" stroke="#2b2140" stroke-width="2.4" stroke-linecap="round"/></svg></span><div class="t"><b>السلم والتعبان</b><small>العب لوحدك مع بوت بدرجة صعوبة، أو اعمل غرفة لصاحبك</small></div><span class="g">العب</span></div><div class="snc2 upd" onclick="helpOpen()"><span class="e"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.6l3.4 9.6 9.6 3.4-9.6 3.4L16 28.6l-3.4-9.6L3 15.6l9.6-3.4z" fill="#FFD75E" stroke="#2b2140" stroke-width="2.4" stroke-linejoin="round"/></svg></span><div class="t"><b>تحديث جديد</b><small>بوتات أذكى وأسئلة أكتر في "اعرف مين معايا" و"الجاسوس"</small></div><span class="g">اعرف</span></div><div class="cont"><svg viewBox="0 0 32 32" aria-hidden="true" style="width:18px;height:18px;flex:none"><rect x="3" y="7" width="26" height="18" rx="3" fill="#fff" stroke="#2b2140" stroke-width="2.4"/><path d="M4 9l12 9 12-9" fill="none" stroke="#2b2140" stroke-width="2.4" stroke-linejoin="round"/></svg> للتواصل والاقتراحات: <a href="mailto:lamhgame23@gmail.com" dir="ltr">lamhgame23@gmail.com</a></div><div class="dev">تطوير: elnaholy</div></div>`;
+  <div class="row"><button class="btn p" onclick="helpOpen()">📖 إزاي تلعب</button><button class="btn" onclick="stOpen()">إحصائياتي</button><button class="btn" onclick="fsToggle()">⛶ ملء الشاشة</button><button class="btn" onclick="theme()">${document.documentElement.dataset.theme==='dark'?'☀️ فاتح':'🌙 غامق'}</button></div></div><div class="snc2" onclick="xoOpen()"><span class="e"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9.5 9.5l21 21M30.5 9.5l-21 21" fill="none" stroke="#2b2140" stroke-width="6" stroke-linecap="round"/><circle cx="20" cy="20" r="17" fill="none" stroke="#2b2140" stroke-width="3.2" opacity=".55"/></svg></span><div class="t"><b>إكس أو</b><small>العب لوحدك مع بوت بدرجة صعوبة، أو اعمل غرفة لصاحبك</small></div><span class="g">العب</span></div><div class="snc2 upd" onclick="helpOpen()"><span class="e"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.6l3.4 9.6 9.6 3.4-9.6 3.4L16 28.6l-3.4-9.6L3 15.6l9.6-3.4z" fill="#FFD75E" stroke="#2b2140" stroke-width="2.4" stroke-linejoin="round"/></svg></span><div class="t"><b>تحديث جديد</b><small>بوتات أذكى وأسئلة أكتر في "اعرف مين معايا" و"الجاسوس"</small></div><span class="g">اعرف</span></div><div class="cont"><svg viewBox="0 0 32 32" aria-hidden="true" style="width:18px;height:18px;flex:none"><rect x="3" y="7" width="26" height="18" rx="3" fill="#fff" stroke="#2b2140" stroke-width="2.4"/><path d="M4 9l12 9 12-9" fill="none" stroke="#2b2140" stroke-width="2.4" stroke-linejoin="round"/></svg> للتواصل والاقتراحات: <a href="mailto:lamhgame23@gmail.com" dir="ltr">lamhgame23@gmail.com</a></div><div class="dev">تطوير: elnaholy</div></div>`;
   fetch('/rooms').then(r => r.json()).then(l => { const e = $('rl'); if (!e || S) return; e.innerHTML = l.length ? '<b>غرف مفتوحة:</b> ' + l.map(r => `<button class="chip" onclick="$('cd').value='${r.code}';jn()">${r.code} • ${esc(r.host)} (${r.n})</button>`).join('') : '' }).catch(() => { });
 }
 function mk() { const n = nm(); const f = () => send({ t: 'create', name: n, ...profInfo() }); if (ws && ws.readyState === 1) f(); else conn(f) }
@@ -86,7 +86,7 @@ function rhist() {
   if (!S.rh.length) return '<p class="mut">لسه مفيش جولات اتلعبت</p>';
   return `<div class="rhs">${[...S.rh].reverse().map(r => { const c = cfg.cats.find(x => x.id === r.cat) || {}; return `<div class="rh"><b>#${r.n}</b> ${r.g === 'spy' ? '🕵️' : r.g === 'duel' ? '⚔️' : '🎭'} ${r.g === 'duel' ? '' : c.emoji || ''} <span>${r.w.length ? '🏆 ' + r.w.map(esc).join('، ') : esc(r.note || '—')}</span>${r.w.length && r.note ? ` <small>${esc(r.note)}</small>` : ''}</div>` }).join('')}</div>`;
 }
-const GAMES = [['who', '🎭', 'اعرف مين معايا'], ['spy', '🕵️', 'الجاسوس'], ['duel', '⚔️', 'المبارزة'], ['snake', '🎲', 'السلم والتعبان']];
+const GAMES = [['who', '🎭', 'اعرف مين معايا'], ['spy', '🕵️', 'الجاسوس'], ['duel', '⚔️', 'المبارزة'], ['xo', '🎮', 'إكس أو']];
 function lobby() {
   const host = S.host === S.you, me = pl(S.you), spy = S.game === 'spy', duel = S.game === 'duel', n = S.players.length, hum = S.players.filter(p => !p.bot && p.on), rd = hum.filter(p => p.ready).length;
   const opt = (arr, cur, key, fmtf) => `<div class="row wrap">${arr.map(v => `<button class="chip ${cur === v ? 'sel' : ''}" ${host ? `onclick="send({t:'set',${key}:${v}})"` : 'disabled'}>${fmtf(v)}</button>`).join('')}</div>`;
@@ -100,114 +100,157 @@ function lobby() {
     <p class="mut">اللعبة بتبدأ لما كل اللاعبين يدوسوا "جاهز" (${rd}/${hum.length}). ${spy ? 'الجاسوس من ٣ لـ٨ لاعبين، ولو أقل بيتضاف بوتات.' : ''}</p>
     ${host ? `<button class="btn big2" onclick="send({t:'start'})">🚀 ابدأ دلوقتي</button>` : ''}</div></div>`;
 }
-/* ================= السلم والتعبان (واجهة) ================= */
-var SNL = { 1: 38, 4: 14, 9: 31, 21: 42, 28: 84, 36: 44, 51: 67, 71: 91, 80: 100 };
-var SNS = { 16: 6, 47: 26, 49: 11, 56: 53, 62: 19, 64: 60, 87: 24, 93: 73, 95: 75, 98: 78 };
-var SNLAD='<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="11" y="4" width="4" height="32" rx="2" fill="#fff" stroke="#2b2140" stroke-width="2.6"/><rect x="25" y="4" width="4" height="32" rx="2" fill="#fff" stroke="#2b2140" stroke-width="2.6"/><path d="M13 12h14M13 20h14M13 28h14" stroke="#2b2140" stroke-width="2.6" stroke-linecap="round"/></svg>', SNDIE='<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="6" width="28" height="28" rx="8" fill="#FFD75E" stroke="#2b2140" stroke-width="2.6"/><circle cx="15" cy="15" r="2.6" fill="#2b2140"/><circle cx="25" cy="15" r="2.6" fill="#2b2140"/><circle cx="20" cy="20" r="2.6" fill="#2b2140"/><circle cx="15" cy="25" r="2.6" fill="#2b2140"/><circle cx="25" cy="25" r="2.6" fill="#2b2140"/></svg>';
-var SNC = ['#FFC93C', '#3BA7E8', '#43C36B', '#A26BFF', '#FF8A3D', '#FF4D6D', '#9AA7B5', '#B07A4A'];
-var SNBOOT = null, SNWIN = 0;
-function snMark(id) { var i = (S && S.sn ? S.sn.order : []).indexOf(id), c = SNC[i < 0 ? 0 : i % 8]; return '<span class="snm" style="background:' + c + '"></span>' }
-function snLobby() {
-  var host = S.host === S.you, me = pl(S.you), hum = S.players.filter(function (p) { return !p.bot && p.on }), rd = hum.filter(function (p) { return p.ready }).length;
-  var d = (S.sn && S.sn.diff) || S.sdiff || 2;
-  var dif = [1, 2, 3].map(function (v) { return '<button class="chip ' + (d === v ? 'sel' : '') + '" ' + (host ? 'onclick="send({t:\'sndiff\',v:' + v + '})"' : 'disabled') + '>' + ['😴 سهل', '🙂 متوسط', '😈 صعب'][v - 1] + '</button>' }).join('');
-  return '<div class="lob"><div class="card"><h3>السلم والتعبان • كود الغرفة <span class="code">' + S.code + '</span></h3>'
-    + '<div class="snlobb"><div class="snlb tx"><b>الطريق لـ١٠٠</b><small>سلالم تطلعك فوق، وتعبانات ترجّعك تحت — اللي يوصل الأول يكسب</small></div><div class="sd4">' + SNLAD + SNDIE + '</div></div>' + plist() +
-    '<div class="row wrap"><button class="chip" onclick="shareLink()">🔗 لينك الدعوة</button><button class="chip" onclick="frOpen(\'f\')">👥 ادعو صديق</button>' + (host ? '<button class="chip" onclick="send({t:\'addbot\'})">🤖 ضيف بوت</button><button class="chip" onclick="send({t:\'rmbot\'})">➖ شيل بوت</button>' : '') + '</div>' +
-    '<p class="mut">اللعبة دي لاتنين: إنت وصاحبك (بالكود فوق) أو إنت وبوت. اللي يوصل ١٠٠ الأول يكسب.</p>' +
-    (host ? '<h3>🤖 صعوبة البوت</h3><div class="row wrap">' + dif + '</div>' : '') +
-    '<button class="btn ' + (me.ready ? 't' : 'y') + ' big2" onclick="send({t:\'ready\'})">' + (me.ready ? '✅ إنت جاهز (دوس تلغي)' : '🙋 جاهز') + '</button>' +
-    (host ? '<button class="btn big2" onclick="send({t:\'start\'})">🚀 ابدأ</button>' : '<p class="mut">مستني الهوست يبدأ (' + rd + '/' + hum.length + ' جاهز)</p>') +
-    (host ? '<button class="btn big2" onclick="send({t:\'set\',game:\'who\'})">🎭 رجّعني لألعاب الغرفة</button>' : '') +
-    '</div></div>'
-}
-function snCell(n) {
-  var pos = S.sn.pos || {}, toks = '';
-  (S.sn.order || []).forEach(function (id) { if ((pos[id] | 0) === n) toks += '<i class="snt">' + snMark(id) + '</i>' });
-  var cls = 'snc' + (SNL[n] ? ' lad' : SNS[n] ? ' snk' : '') + (n === 100 ? ' fin' : '') + (n === 1 ? ' st' : '');
-  var ic = SNL[n] ? '<span class="sni">↑</span>' : SNS[n] ? '<span class="sni">↓</span>' : '';
-  return '<div class="' + cls + '"><span class="snn">' + n + '</span>' + ic + toks + '</div>'
-}
-function snBoard() {
-  var h = '';
-  for (var r = 9; r >= 0; r--) for (var i = 0; i < 10; i++) { var n = r * 10 + (r % 2 === 0 ? i + 1 : 10 - i); h += snCell(n) }
-  return '<div class="snb">' + h + '</div>'
-}
-var SNFP = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
-function snFace(d) { if (!d) return '<b class="sdpq">?</b>'; var on = SNFP[d] || [], h = ''; for (var i = 0; i < 9; i++) h += '<b class="sdp' + (on.indexOf(i) >= 0 ? ' on' : '') + '"></b>'; return h }
-function snBody() {
-  var sn = S.sn, me = S.you, host = S.host === S.you, my = sn.turn === me, won = sn.win;
-  var who = sn.order.map(function (id) {
-    var p = pl(id), ps = (sn.pos[id] | 0);
-    return '<div class="snp' + (id === sn.turn && !won ? ' on' : '') + '"><i>' + snMark(id) + '</i><b>' + esc(p.name) + '</b><small>' + ps + '</small></div>'
-  }).join('');
-  var dice = '<div class="sndice" id="snd">' + snFace(sn.dice) + '</div>';
-  var act;
-  var left = sn.left | 0;
-  if (won) {
-    var stand = sn.order.slice().sort(function (a, b) { return (sn.pos[b] | 0) - (sn.pos[a] | 0) }).map(function (id, i) {
-      return '<div class="snrow' + (id === won ? ' w' : '') + '"><i>' + (i === 0 ? '🏆' : String(i + 1)) + '</i><b>' + esc(pl(id).name) + '</b><span>' + (sn.pos[id] | 0) + '</span></div>'
-    }).join('');
-    act = '<div class="snw">🏆 ' + esc(pl(won).name) + ' كسب!</div><div class="snst">' + stand + '</div><button class="btn t big2" onclick="snCardOpen()">كارت النتيجة (صورة)</button><button class="btn big2" onclick="snShare()">📲 شارك نتيجتك</button>' + (host ? '<button class="btn y big2" onclick="send({t:\'snre\'})">🔄 العبوا تاني</button>' : '<p class="mut">مستني الهوست يبدأ جولة جديدة</p>');
-  }
-  else if (my) act = '<button class="btn y big2" onclick="send({t:\'roll\'})">🎲 ارمي الزهر</button><p class="mut sntip">⏳ فاضل ' + left + ' ث — لو مجرّبتش هنجيب الزهر بدالك</p>';
-  else act = '<p class="mut" style="text-align:center;margin:4px 0">⏳ دور ' + esc(pl(sn.turn).name) + '… فاضل ' + left + ' ث</p>';
-  var log = (sn.log || []).slice(-4).map(function (t) { return '<div class="snl">' + esc(t) + '</div>' }).join('');
-  return '<div class="snwrap"><div class="sntop"><div class="snps">' + who + '</div>' + dice + '</div>' + snBoard() + '<div class="snact">' + act + '</div><div class="snlog">' + log + '</div></div>'
-}
+/* ================= إكس أو (واجهة) ================= */
+var XOI = {
+  X: '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9.5 9.5l21 21M30.5 9.5l-21 21" fill="none" stroke="#7B5CFF" stroke-width="7" stroke-linecap="round"/></svg>',
+  O: '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="12.5" fill="none" stroke="#0FA3A3" stroke-width="7"/></svg>'
+};
+var XODIFF = ['سهل', 'متوسط', 'صعب'];
+var XOBOOT = null, XOWIN = 0;
 function arN(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d] }) }
-function snCardCanvas() {
-  var sn = S.sn, me = S.you, win = sn.win === me, W = 720;
-  var order0 = sn.order.length, H = 400 + order0 * 108 + 150;
+function xoMarkOf(id) { var xo = S && S.xo; if (!xo) return ''; return xo.order.indexOf(id) === 0 ? 'X' : 'O' }
+function xoWho(id) {
+  var xo = S.xo, m = xoMarkOf(id), p = pl(id), on = xo.turn === xo.order.indexOf(id) && !xo.win;
+  return '<div class="xop' + (on ? ' on' : '') + '"><i class="xm m' + m.toLowerCase() + '">' + XOI[m] + '</i><b>' + esc(p.name) + '</b><small>' + (p.bot ? 'بوت' : 'لاعب') + '</small></div>'
+}
+function xoLobby() {
+  var host = S.host === S.you, me = pl(S.you), d = (S.xo && S.xo.diff) || S.sdiff || 2;
+  var dif = [1, 2, 3].map(function (v) { return '<button class="chip ' + (d === v ? 'sel' : '') + '" ' + (host ? 'onclick="send({t:\'xodiff\',v:' + v + '})"' : 'disabled') + '>' + XODIFF[v - 1] + '</button>' }).join('');
+  return '<div class="lob"><div class="card"><h3>إكس أو • كود الغرفة <span class="code">' + S.code + '</span></h3>'
+    + '<div class="snlobb"><div class="snlb tx"><b>تلاتة في صف</b><small>إنت X والخصم O — اللي يعمل تلاتة في صف أو عمود أو قطر يكسب</small></div><div class="xoi"><span class="xm mX">' + XOI.X + '</span><span class="xm mO">' + XOI.O + '</span></div></div>'
+    + plist()
+    + '<div class="row wrap"><button class="chip" onclick="shareLink()">🔗 لينك الدعوة</button><button class="chip" onclick="frOpen(\'f\')">👥 ادعو صديق</button>' + (host ? '<button class="chip" onclick="send({t:\'addbot\'})">🤖 ضيف بوت</button><button class="chip" onclick="send({t:\'rmbot\'})">➖ شيل بوت</button>' : '') + '</div>'
+    + '<p class="mut">اللعبة دي لاتنين: إنت وصاحبك (بالكود فوق) أو إنت وبوت.</p>'
+    + (host ? '<h3>🤖 صعوبة البوت</h3><div class="row wrap">' + dif + '</div>' : '')
+    + '<button class="btn ' + (me.ready ? 't' : 'y') + ' big2" onclick="send({t:\'ready\'})">' + (me.ready ? '✅ إنت جاهز (دوس تلغي)' : '🙋 جاهز') + '</button>'
+    + (host ? '<button class="btn big2" onclick="send({t:\'start\'})">🚀 ابدأ</button>' : '<p class="mut">مستني الهوست يبدأ</p>')
+    + (host ? '<button class="btn big2" onclick="send({t:\'set\',game:\'who\'})">🎭 رجّعني لألعاب الغرفة</button>' : '')
+    + '</div></div>'
+}
+function xoBody() {
+  var xo = S.xo, me = S.you, host = S.host === S.you, my = xo.order[xo.turn] === me && !xo.win;
+  var cells = '';
+  for (var i = 0; i < 9; i++) {
+    var m = xo.b[i] || '', w = xo.line.indexOf(i) >= 0, can = my && !m;
+    cells += '<button class="xoc' + (m ? ' m' + m.toLowerCase() : '') + (w ? ' win' : '') + '"' + (can ? ' onclick="send({t:\'xo\',i:' + i + '})"' : ' disabled') + '>' + (m ? XOI[m] : '<i class="xph"></i>') + '</button>'
+  }
+  var st, act;
+  if (xo.win) {
+    st = '<div class="xow">' + (xo.win === 'draw' ? '🤝 تعادل!' : '🏆 ' + esc(pl(xo.win).name) + ' كسب!') + '</div>';
+    act = '<button class="btn t big2" onclick="xoCardOpen()">كارت النتيجة (صورة)</button><button class="btn big2" onclick="xoShare()">📲 شارك نتيجتك</button>' + (host ? '<button class="btn y big2" onclick="send({t:\'xore\'})">🔄 العبوا تاني</button>' : '<p class="mut">مستني الهوست يبدأ جولة جديدة</p>');
+  } else if (my) { st = '<div class="xot on">دورك — إنت ' + xoMarkOf(me) + '</div>'; act = '<p class="mut" style="text-align:center">دوس على أي خانة فاضية</p>' }
+  else { st = '<div class="xot">دور ' + esc(pl(xo.order[xo.turn]).name) + ' — ' + xoMarkOf(xo.order[xo.turn]) + '</div>'; act = '<p class="mut" style="text-align:center">استنى دورك</p>' }
+  var log = (xo.log || []).slice(-3).map(function (t) { return '<div class="snl">' + esc(t) + '</div>' }).join('');
+  return '<div class="xowrap"><div class="xotop">' + xo.order.map(xoWho).join('') + '</div>' + st + '<div class="xob">' + cells + '</div><div class="xoact">' + act + '</div><div class="snlog">' + log + '</div></div>'
+}
+function xoCardCanvas() {
+  var xo = S.xo, me = S.you, win = xo.win === me, draw = xo.win === 'draw', W = 720, H = 1160;
   var c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
   function rr(x0, y0, w, h, r, fill) { x.beginPath(); x.moveTo(x0 + r, y0); x.arcTo(x0 + w, y0, x0 + w, y0 + h, r); x.arcTo(x0 + w, y0 + h, x0, y0 + h, r); x.arcTo(x0, y0 + h, x0, y0, r); x.arcTo(x0, y0, x0 + w, y0, r); x.closePath(); x.fillStyle = fill; x.fill(); x.lineWidth = 8; x.strokeStyle = '#2b2140'; x.stroke() }
   x.fillStyle = '#FFF4D6'; x.fillRect(0, 0, W, H);
   x.fillStyle = '#FFE29A';
   for (var i = 26; i < W; i += 52) for (var j = 26; j < H; j += 52) { x.beginPath(); x.arc(i, j, 4, 0, 7); x.fill() }
   x.direction = 'rtl'; x.textAlign = 'center';
-  rr(48, 60, W - 96, 300, 40, '#7B5CFF');
-  x.fillStyle = '#fff'; x.font = '900 92px Cairo, Tahoma, sans-serif'; x.fillText('لمّة', W / 2, 190);
-  x.font = '700 40px Cairo, Tahoma, sans-serif'; x.fillText('السلم والتعبان', W / 2, 254);
+  rr(48, 56, W - 96, 268, 40, '#7B5CFF');
+  x.fillStyle = '#fff'; x.font = '900 88px Cairo, Tahoma, sans-serif'; x.fillText('لمّة', W / 2, 172);
+  x.font = '700 40px Cairo, Tahoma, sans-serif'; x.fillText('إكس أو', W / 2, 236);
   x.font = '900 46px Cairo, Tahoma, sans-serif'; x.fillStyle = '#FFD75E';
-  x.fillText(win ? 'كسبت الماتش!' : 'خسرت الماتش', W / 2, 326);
-  var order = sn.order.slice().sort(function (a, b) { return (sn.pos[b] | 0) - (sn.pos[a] | 0) });
-  var y0 = 400;
-  order.forEach(function (id, k) {
-    var nm = pl(id).name, pos = sn.pos[id] | 0, w = W - 120, h = 92;
-    rr(60, y0 + k * 108, w, h, 24, k === 0 ? '#FFC93C' : '#FFFFFF');
-    x.fillStyle = '#2b2140'; x.textAlign = 'right';
-    x.font = '900 40px Cairo, Tahoma, sans-serif';
-    x.fillText(arN(k + 1) + '. ' + nm, W - 100, y0 + k * 108 + 60);
-    x.textAlign = 'left'; x.font = '900 40px Cairo, Tahoma, sans-serif';
-    x.fillText(arN(pos), 100, y0 + k * 108 + 60);
+  x.fillText(draw ? 'تعادل!' : win ? 'كسبت الماتش!' : 'خسرت الماتش', W / 2, 300);
+  var bx = 135, by = 360, cs = 150;
+  x.strokeStyle = '#2b2140'; x.lineWidth = 10;
+  x.strokeRect(bx, by, cs * 3, cs * 3);
+  x.lineWidth = 6;
+  x.beginPath(); x.moveTo(bx + cs, by); x.lineTo(bx + cs, by + cs * 3); x.moveTo(bx + cs * 2, by); x.lineTo(bx + cs * 2, by + cs * 3); x.moveTo(bx, by + cs); x.lineTo(bx + cs * 3, by + cs); x.moveTo(bx, by + cs * 2); x.lineTo(bx + cs * 3, by + cs * 2); x.stroke();
+  x.lineCap = 'round';
+  xo.b.forEach(function (m, k) {
+    if (!m) return;
+    var cx = bx + (k % 3) * cs + cs / 2, cy = by + Math.floor(k / 3) * cs + cs / 2;
+    if (m === 'X') { x.strokeStyle = '#7B5CFF'; x.lineWidth = 14; x.beginPath(); x.moveTo(cx - 40, cy - 40); x.lineTo(cx + 40, cy + 40); x.moveTo(cx + 40, cy - 40); x.lineTo(cx - 40, cy + 40); x.stroke() }
+    else { x.strokeStyle = '#0FA3A3'; x.lineWidth = 14; x.beginPath(); x.arc(cx, cy, 42, 0, 7); x.stroke() }
+  });
+  var y0 = by + cs * 3 + 44;
+  xo.order.forEach(function (id, k) {
+    var nm = pl(id).name, mk = k === 0 ? 'X' : 'O', w = W - 120, h = 88;
+    var won = xo.win === id;
+    rr(60, y0 + k * 104, w, h, 24, won ? '#FFC93C' : '#FFFFFF');
+    x.textAlign = 'right'; x.fillStyle = '#2b2140'; x.font = '900 38px Cairo, Tahoma, sans-serif';
+    x.fillText(arN(k + 1) + '. ' + nm + ' (' + mk + ')', W - 96, y0 + k * 104 + 58);
+    x.textAlign = 'left'; x.font = '900 34px Cairo, Tahoma, sans-serif';
+    x.fillText(won ? 'كسب' : draw ? 'تعادل' : 'خسر', 96, y0 + k * 104 + 58);
     x.textAlign = 'center';
   });
-  var fy = y0 + order.length * 108 + 60;
-  x.textAlign = 'center'; x.fillStyle = '#2b2140'; x.font = '700 30px Cairo, Tahoma, sans-serif';
-  x.fillText('العب على mabaheth.onrender.com', W / 2, fy + 30);
+  var fy = y0 + xo.order.length * 104 + 50;
+  x.fillStyle = '#2b2140'; x.font = '700 30px Cairo, Tahoma, sans-serif';
+  x.fillText('العب على mabaheth.onrender.com', W / 2, fy);
   return c.toDataURL('image/png');
 }
-function snCardOpen() {
-  if (!S || !S.sn || !S.sn.win) return;
-  var url; try { url = snCardCanvas() } catch (e) { toast('مش عارف أعمل الصورة على الجهاز ده'); return }
-  var d = document.createElement('div'); d.id = 'sncm'; d.className = 'modal'; d.onclick = function (e) { if (e.target === d) d.remove() };
-  d.innerHTML = '<div class="box sncbox"><h2>كارت النتيجة</h2><img class="sncimg" src="' + url + '" alt="نتيجة السلم والتعبان"><div class="row"><a class="btn y" id="sncdl" download="lamma-snake.png" href="' + url + '">احفظ الصورة</a><button class="btn t" onclick="snCardShare()">شارك</button><button class="btn" onclick="document.getElementById(\'sncm\').remove()">قفل</button></div><p class="mut">تقدر تحفظها وتبعتها لأصحابك على واتساب أو ستوري.</p></div>';
+function xoCardOpen() {
+  if (!S || !S.xo || !S.xo.win) return;
+  var url; try { url = xoCardCanvas() } catch (e) { toast('مش عارف أعمل الصورة على الجهاز ده'); return }
+  var d = document.createElement('div'); d.id = 'xocm'; d.className = 'modal'; d.onclick = function (e) { if (e.target === d) d.remove() };
+  d.innerHTML = '<div class="box sncbox"><h2>كارت النتيجة</h2><img class="sncimg" src="' + url + '" alt="نتيجة إكس أو"><div class="row"><a class="btn y" download="lamma-xo.png" href="' + url + '">احفظ الصورة</a><button class="btn t" onclick="xoCardShare()">شارك</button><button class="btn" onclick="document.getElementById(\'xocm\').remove()">قفل</button></div><p class="mut">تقدر تحفظها وتبعتها لأصحابك على واتساب أو ستوري.</p></div>';
   document.body.appendChild(d)
 }
-function snCardShare() {
-  var url; try { url = snCardCanvas() } catch (e) { return }
+function xoCardShare() {
+  var url; try { url = xoCardCanvas() } catch (e) { return }
   try {
     fetch(url).then(function (r) { return r.blob() }).then(function (b) {
-      var f = new File([b], 'lamma-snake.png', { type: 'image/png' });
+      var f = new File([b], 'lamma-xo.png', { type: 'image/png' });
       if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], title: 'نتيجة لمّة' });
-      else { var a = document.createElement('a'); a.href = url; a.download = 'lamma-snake.png'; a.click(); toast('الصورة اتحفظت على جهازك') }
+      else { var a = document.createElement('a'); a.href = url; a.download = 'lamma-xo.png'; a.click(); toast('الصورة اتحفظت على جهازك') }
     })
   } catch (e) { toast('الصورة اتحفظت على جهازك') }
+}
+function xoShare() {
+  var xo = S && S.xo; if (!xo || !xo.win) return;
+  var win = xo.win === S.you, draw = xo.win === 'draw';
+  var t = (draw ? 'تعادلت' : win ? 'كسبت' : 'لعبت') + ' إكس أو على لمّة!' + (draw ? '' : ' النتيجة: ' + (win ? 'فوز' : 'خسارة'));
+  try { navigator.clipboard.writeText(t); toast('اتنقلت النتيجة — الصقها في الشات أو ستوري') } catch (e) { toast(t, 6000) }
+}
+function xoClose() { var m = document.getElementById('xom'); if (m) m.remove() }
+function xoOpen() {
+  if (document.getElementById('xom')) return;
+  var d = document.createElement('div'); d.id = 'xom'; d.className = 'modal'; d.onclick = function (e) { if (e.target === d) xoClose() };
+  d.innerHTML = '<div class="dcb"><div class="dchd"><span class="dci"><span class="xm mX">' + XOI.X + '</span><span class="xm mO">' + XOI.O + '</span></span><b>إكس أو</b></div>' +
+    '<p class="dcq" style="min-height:0;font-size:15px">٣×٣ — اللي يعمل تلاتة في صف أو عمود أو قطر يكسب. إنت X وتبدأ الأول.</p>' +
+    '<button class="btn y big2" onclick="xoSolo(1)">🍿 العب لوحدك — بوت سهل</button>' +
+    '<button class="btn t big2" onclick="xoSolo(2)">🙂 العب لوحدك — بوت متوسط</button>' +
+    '<button class="btn r big2" onclick="xoSolo(3)">🔥 العب لوحدك — بوت صعب (مش بيتهزم)</button>' +
+    '<button class="btn big2" onclick="xoDuo()">👥 غرفة مع صاحبك (كود)</button>' +
+    '<div class="row"><button class="btn" onclick="xoClose()">قفل</button></div></div>';
+  document.body.appendChild(d)
+}
+function xoSolo(d) { xoClose(); XOBOOT = { d: d, duo: 0, step: 0 }; mk() }
+function xoDuo() { xoClose(); XOBOOT = { d: 2, duo: 1, step: 0 }; mk() }
+function xoBoot() {
+  if (!XOBOOT || !S || S.phase !== 'lobby' || S.host !== S.you) return;
+  var st = XOBOOT;
+  if (st.step === 0) {
+    st.step = 1;
+    if (!st.duo && !S.players.some(function (p) { return p.bot })) send({ t: 'addbot' });
+    send({ t: 'set', game: 'xo', sdiff: st.d });
+    return
+  }
+  if (st.step !== 1 || S.game !== 'xo') return;
+  var ok = st.duo ? S.players.filter(function (p) { return !p.bot }).length >= 2 : S.players.length >= 2;
+  if (!ok) return;
+  XOBOOT = null;
+  send({ t: 'ready' });
+  setTimeout(function () { send({ t: 'start' }) }, 260)
+}
+var _rd3 = render; render = function () { xoBoot(); xoWin(); return _rd3.apply(this, arguments) };
+function xoWin() {
+  if (!S || !S.xo || !S.xo.win) { if (!S || !S.xo) XOWIN = 0; return }
+  if (XOWIN === S.xo.win + ':' + S.code) return;
+  XOWIN = S.xo.win + ':' + S.code;
+  setTimeout(function () { var w = document.querySelector('.xow'); if (w && w.scrollIntoView) w.scrollIntoView({ block: 'center', behavior: 'smooth' }) }, 200);
+  if (S.xo.win === S.you) { try { SFX.win() } catch (e) { } confetti(); setTimeout(confetti, 400) }
+  else if (S.xo.win !== 'draw') { try { SFX.turn() } catch (e) { } }
 }
 function stOpen() {
   var p = profLoad(), s = p.st, lv = lvOf(p.xp), g = s.g || {};
   var rate = s.m ? Math.round(s.w * 100 / s.m) : 0;
-  var rows = [['who', 'اعرف مين معايا'], ['spy', 'الجاسوس'], ['duel', 'المبارزة'], ['snake', 'السلم والتعبان']].map(function (r) {
+  var rows = [['who', 'اعرف مين معايا'], ['spy', 'الجاسوس'], ['duel', 'المبارزة'], ['xo', 'إكس أو']].map(function (r) {
     var v = g[r[0]] || [0, 0];
     return '<div class="strow"><b>' + r[1] + '</b><span>' + arN(v[0]) + ' ماتش • ' + arN(v[1]) + ' فوز</span></div>'
   }).join('');
@@ -223,49 +266,6 @@ function stOpen() {
     '<p class="mut">إنجازاتك: ' + arN(p.ac.length | 0) + ' • عملاتك: ' + arN(p.c | 0) + '</p>' +
     '<div class="row"><button class="btn" onclick="document.getElementById(\'stm\').remove()">قفل</button></div></div>';
   document.body.appendChild(d)
-}
-function snShare(){var sn=S&&S.sn;if(!sn||!sn.win)return;var me=S.you,my=(sn.pos[me]|0),win=sn.win===me;var t=(win?'كسبت':'لعبت')+' السلم والتعبان على لمّة! وصلت '+my+' من ١٠٠';try{navigator.clipboard.writeText(t);toast('اتنقلت النتيجة — الصقها في الشات أو ستوري')}catch(e){toast(t,6000)}}
-function snClose() { var m = document.getElementById('snm'); if (m) m.remove() }
-function snOpen() {
-  if (document.getElementById('snm')) return;
-  var d = document.createElement('div'); d.id = 'snm'; d.className = 'modal'; d.onclick = function (e) { if (e.target === d) snClose() };
-  d.innerHTML = '<div class="dcb"><div class="dchd"><span class="dcfl sm">⬆</span><b>السلم والتعبان</b></div>' +
-    '<p class="dcq" style="min-height:0;font-size:15px">اللي يوصل ١٠٠ الأول يكسب. في سلالم بتطلعك وتعبانات بتنزّلك.</p>' +
-    '<button class="btn y big2" onclick="snSolo(1)">😴 العب لوحدك — بوت سهل</button>' +
-    '<button class="btn t big2" onclick="snSolo(2)">🙂 العب لوحدك — بوت متوسط</button>' +
-    '<button class="btn r big2" onclick="snSolo(3)">😈 العب لوحدك — بوت صعب</button>' +
-    '<button class="btn big2" onclick="snDuo()">👥 غرفة مع صاحبك (كود)</button>' +
-    '<div class="row"><button class="btn" onclick="snClose()">قفل</button></div></div>';
-  document.body.appendChild(d)
-}
-function snSolo(d) { snClose(); SNBOOT = { d: d, duo: 0, step: 0 }; mk() }
-function snDuo() { snClose(); SNBOOT = { d: 2, duo: 1, step: 0 }; mk() }
-function snBoot() {
-  if (!SNBOOT || !S || S.phase !== 'lobby' || S.host !== S.you) return;
-  var st = SNBOOT;
-  if (st.step === 0) {
-    st.step = 1;
-    if (!st.duo && !S.players.some(function (p) { return p.bot })) send({ t: 'addbot' });
-    send({ t: 'set', game: 'snake', sdiff: st.d });
-    return
-  }
-  if (st.step !== 1 || S.game !== 'snake') return;
-  var ok = st.duo ? S.players.filter(function (p) { return !p.bot }).length >= 2 : S.players.length >= 2;
-  if (!ok) return;
-  SNBOOT = null;
-  send({ t: 'ready' });
-  setTimeout(function () { send({ t: 'start' }) }, 260)
-}
-var SNSEQ = -1;
-function snDiceAnim() { if (!S || !S.sn) return; if (S.sn.seq === SNSEQ) return; SNSEQ = S.sn.seq; var e = document.getElementById('snd'); if (!e) return; e.classList.remove('roll'); void e.offsetWidth; e.classList.add('roll') }
-var _rd3 = render; render = function () { snBoot(); snWin(); var r = _rd3.apply(this, arguments); snDiceAnim(); return r };
-function snWin() {
-  if (!S || !S.sn || !S.sn.win) { if (!S || !S.sn) SNWIN = 0; return }
-  if (SNWIN === S.sn.win + ':' + S.code) return;
-  SNWIN = S.sn.win + ':' + S.code;
-  setTimeout(function () { var w = document.querySelector('.snw'); if (w && w.scrollIntoView) w.scrollIntoView({ block: 'center', behavior: 'smooth' }) }, 200);
-  if (S.sn.win === S.you) { try { SFX.win() } catch (e) { } confetti(); setTimeout(confetti, 400) }
-  else { try { SFX.turn() } catch (e) { } }
 }
 // ================= المبارزة (واجهة) =================
 function dbracket() {
@@ -303,7 +303,7 @@ function duelBody() {
 }
 function body() {
   const host = S.host === S.you, cat = (cfg.cats.find(c => c.id === S.cat) || {});
-  if (S.game === 'snake') return S.phase === 'lobby' ? snLobby() : snBody();
+  if (S.game === 'xo') return S.phase === 'lobby' ? xoLobby() : xoBody();
   if (S.phase === 'lobby') return lobby();
   if (S.phase[0] === 's') return spyBody();
   if (S.phase[0] === 'd') return duelBody();
@@ -401,7 +401,7 @@ function renderNow() {
   const keep = {}; ['fq', 'gs', 'ci', 'cl'].forEach(id => { const e = $(id); if (e) keep[id] = [e.value, document.activeElement === e] });
   const sc = $('msgs') ? $('msgs').scrollTop : 0, bot = $('msgs') ? ($('msgs').scrollHeight - $('msgs').scrollTop - $('msgs').clientHeight < 40) : true;
   const tl = S.phase === 'play' ? S.left : (S.sp && 'sclue svote sguess'.includes(S.phase) ? S.sp.left : (S.du && S.phase === 'dplay' && S.du.cur && !S.du.cur.sd ? S.du.tl : null)), timer = tl != null ? `<span class="tm" id="tm">⏱ ${fmt(tl)}</span>` : '';
-  A.innerHTML = `<div class="hd"><b class="ttl">${S.game === 'spy' ? '🕵️' : S.game === 'duel' ? '⚔️' : S.game === 'snake' ? '🎲' : '🎭'} ${S.game === 'duel' ? '' : esc((cfg.cats.find(c => c.id === S.cat) || {}).emoji || '')} ${S.code}</b><span class="chip me myp" title="نقطك في الغرفة">⭐ ${pl(S.you).score}</span>${timer}<span class="sp"></span><span id="vslot"></span><button class="ib" title="لينك دعوة" onclick="shareLink()">🔗</button><button class="ib" onclick="side=!side;render()">💬</button><button class="ib" onclick="helpOpen()">📖</button><button class="ib" onclick="theme()">${document.documentElement.dataset.theme === 'dark' ? '☀️' : '🌙'}</button><button class="ib" onclick="fsToggle()">⛶</button><button class="ib rd" onclick="leaveRoom()">🚪</button></div>
+  A.innerHTML = `<div class="hd"><b class="ttl">${S.game === 'spy' ? '🕵️' : S.game === 'duel' ? '⚔️' : S.game === 'xo' ? '🎮' : '🎭'} ${S.game === 'duel' ? '' : esc((cfg.cats.find(c => c.id === S.cat) || {}).emoji || '')} ${S.code}</b><span class="chip me myp" title="نقطك في الغرفة">⭐ ${pl(S.you).score}</span>${timer}<span class="sp"></span><span id="vslot"></span><button class="ib" title="لينك دعوة" onclick="shareLink()">🔗</button><button class="ib" onclick="side=!side;render()">💬</button><button class="ib" onclick="helpOpen()">📖</button><button class="ib" onclick="theme()">${document.documentElement.dataset.theme === 'dark' ? '☀️' : '🌙'}</button><button class="ib" onclick="fsToggle()">⛶</button><button class="ib rd" onclick="leaveRoom()">🚪</button></div>
   <div class="main ${side ? '' : 'noside'}"><div class="mid">${body()}</div>${side ? sidebar() : ''}</div>`;
   for (const id in keep) { const e = $(id); if (e) { e.value = keep[id][0]; if (keep[id][1]) e.focus() } }
   const mg = $('msgs'); if (mg) mg.scrollTop = bot ? mg.scrollHeight : sc;
@@ -685,10 +685,12 @@ function profState() {
     matchEnd(g, won, 0); sendProf()
   }
   PPH = ph;
+  var xk = S.phase === 'xo' && S.xo && S.xo.win ? S.code + ':' + S.xo.seq + ':' + S.xo.win : '';
+  if (xk && xk !== window.XOK) { window.XOK = xk; var xw = S.xo.win, xs = S.xo.seat || {}; var wn = false; try { wn = xw === S.you } catch (e) { } matchEnd('xo', wn, 0); sendProf() }
 }
-var _rd = render; render = function () { profState(); return _rd.apply(this, arguments) };
+var _rd = render; render = function () { profState(); try { A.classList.remove('hm') } catch (e) { } return _rd.apply(this, arguments) };
 function profChip() { var e = document.querySelector('.home .panel'); if (!e || document.getElementById('pchip')) return; var p = profLoad(), L = lvOf(p.xp), d = document.createElement('div'); d.id = 'pchip'; d.className = 'pchip'; d.onclick = profOpen; d.innerHTML = '<span class="pav">' + avOf(p) + '</span><div class="pin"><b>' + esc(myname || '') + bdH(p.bd) + ' لفل ' + L.l + '</b><div class="xb"><i style="width:' + Math.min(100, L.a / L.n * 100) + '%"></i></div></div><span class="pco">🪙 ' + p.c + '</span><button class="lbb fbb" onclick="event.stopPropagation();frOpen(\'f\')">👥<b class="fbd" id="fbd" style="display:none"></b></button><button class="lbb" onclick="event.stopPropagation();lbOpen()">🏆</button>'; e.insertBefore(d, e.firstChild) }
-var _hm = home; home = function () { _hm.apply(this, arguments); profChip() };
+var _hm = home; home = function () { _hm.apply(this, arguments); profChip(); try { A.classList.add('hm') } catch (e) { } };
 /* ===== تحدي اليوم: ٥ أسئلة كل يوم + سلسلة أيام + جوايز عملات ===== */
 var DCD = null, DCI = 0, DCA = [], DCR = null;
 function dcKey() { try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()) } catch (e) { return new Date().toISOString().slice(0, 10) } }
@@ -817,7 +819,7 @@ function dcDoneView() {
 function profClose() { var m = document.getElementById('profm'); if (m) m.remove(); if (!S) home() }
 function profOpen() {
   if (document.getElementById('profm')) return; ensureId(myname); var p = profLoad(), L = lvOf(p.xp), s = p.st, d = document.createElement('div'); d.id = 'profm'; d.className = 'modal'; d.onclick = function (e) { if (e.target === d) profClose() };
-  var gl = { who: 'اعرف مين معايا', spy: 'الجاسوس', duel: 'المبارزة' };
+  var gl = { who: 'اعرف مين معايا', spy: 'الجاسوس', duel: 'المبارزة', xo: 'إكس أو' };
   var av = CH.map(function (a, i) { var o = p.own.indexOf(i) >= 0; return '<button class="avb' + (p.av === i && !p.ap ? ' on' : '') + (o ? '' : ' lk') + '" title="' + CHN[i] + '" onclick="avPick(' + i + ')"><span class="av">' + chSvg(i) + '</span>' + (o ? '' : '<small>🪙' + AVP[i] + '</small>') + '</button>' }).join('');
   var ac = ACH.map(function (a) { var o = p.ac.indexOf(a[0]) >= 0; return '<div class="acb' + (o ? ' on' : '') + '" title="' + a[3] + '"><span>' + (o ? a[1] : '🔒') + '</span><small>' + a[2] + '</small></div>' }).join('');
   var gs = Object.keys(gl).map(function (k) { var g = s.g[k] || [0, 0]; return '<div class="stb"><b>' + g[1] + '/' + g[0] + '</b><small>' + gl[k] + '</small></div>' }).join('');
