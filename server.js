@@ -224,6 +224,7 @@ async function statsPage(u, r) {
   try {
     const [k] = await rc([['GET', 'st:key']]);
     if (u === '/stats-setup') { if (k) return send(404, 'no'); const nk = Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 12); const [g] = await rc([['SET', 'st:key', nk, 'NX']]); if (g !== 'OK') return send(404, 'no'); return send(200, nk, 'text/plain') }
+    if (k && u === '/s/' + k + '/accounts') { const [h, z] = await rc([['HGETALL', 'info'], ['ZREVRANGE', 'lb:all', '0', '-1', 'WITHSCORES']]); const xp = {}; for (let i = 0; i < (z || []).length; i += 2) xp[z[i]] = z[i + 1]; const o = []; for (let i = 0; i < (h || []).length; i += 2) { let v = {}; try { v = JSON.parse(h[i + 1]) } catch (e) { } o.push({ id: h[i], n: v.n, lv: v.lv, xp: xp[h[i]] || 0 }) } return send(200, JSON.stringify({ n: o.length, rows: o }), 'application/json') }
     if (!k || u !== '/s/' + k) return send(404, 'no');
     const days = []; for (let i = 0; i < 7; i++) days.push(cairoDay(i));
     const res = await rc([...days.map(d => ['GET', 'st:' + d + ':h']), ...days.map(d => ['SCARD', 'st:' + d + ':u']), ['SCARD', 'st:all:u'], ['HLEN', 'info'], ['GET', 'st:all:r'], ['GET', 'st:all:g'], ['GET', 'st:' + days[0] + ':r'], ['GET', 'st:' + days[0] + ':g']]);
