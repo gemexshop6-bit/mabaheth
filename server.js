@@ -209,6 +209,7 @@ function api(q, r, u) {
 
 /* ===== عدّاد الزوار (مجاني، على نفس قاعدة Upstash) ===== */
 const ONL = new Map();
+function cnt(w) { if (!UR) return; const d = cairoDay(0); rc([['INCR', 'st:' + d + ':' + w], ['EXPIRE', 'st:' + d + ':' + w, 7776000], ['INCR', 'st:all:' + w]]).catch(() => { }) }
 const cairoDay = (off) => new Date(Date.now() + 2 * 3600e3 - (off || 0) * 864e5).toISOString().slice(0, 10);
 function trackHit(q, r) {
   const v = new URL(q.url, 'http://x').searchParams; const id = String(v.get('v') || ''), first = v.get('h') === '1';
@@ -225,11 +226,11 @@ async function statsPage(u, r) {
     if (u === '/stats-setup') { if (k) return send(404, 'no'); const nk = Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 12); const [g] = await rc([['SET', 'st:key', nk, 'NX']]); if (g !== 'OK') return send(404, 'no'); return send(200, nk, 'text/plain') }
     if (!k || u !== '/s/' + k) return send(404, 'no');
     const days = []; for (let i = 0; i < 7; i++) days.push(cairoDay(i));
-    const res = await rc([...days.map(d => ['GET', 'st:' + d + ':h']), ...days.map(d => ['SCARD', 'st:' + d + ':u']), ['SCARD', 'st:all:u']]);
+    const res = await rc([...days.map(d => ['GET', 'st:' + d + ':h']), ...days.map(d => ['SCARD', 'st:' + d + ':u']), ['SCARD', 'st:all:u'], ['HLEN', 'info'], ['GET', 'st:all:r'], ['GET', 'st:all:g'], ['GET', 'st:' + days[0] + ':r'], ['GET', 'st:' + days[0] + ':g']]);
     const now = Date.now(); let on = 0, on5 = 0; for (const t of ONL.values()) { if (now - t < 90000) on++; if (now - t < 300000) on5++ }
     let pl = 0, rm = 0; for (const x of Object.values(rooms)) { rm++; pl += Object.values(x.players).filter(p => !p.bot && p.ws).length }
     const rows = days.map((d, i) => '<tr><td>' + d + (i === 0 ? ' (النهارده)' : '') + '</td><td>' + (res[i] || 0) + '</td><td>' + (res[7 + i] || 0) + '</td></tr>').join('');
-    const html = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>إحصائيات لمّة</title><style>body{font-family:Cairo,system-ui,sans-serif;background:#fff3d6;color:#2b2140;margin:0;padding:16px;text-align:center}h1{margin:6px}.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:12px auto}.c{background:#fff;border:3px solid #2b2140;border-radius:16px;box-shadow:0 4px 0 #2b2140;padding:12px}.c b{display:block;font-size:34px}table{margin:12px auto;border-collapse:collapse;background:#fff;border:3px solid #2b2140;width:min(520px,100%)}td,th{border:2px solid #2b2140;padding:6px}th{background:#ffc83d}</style><h1>إحصائيات لمّة</h1><div class="g"><div class="c"><b>' + on + '</b>أونلاين دلوقتي</div><div class="c"><b>' + pl + '</b>لاعبين جوه غرف (' + rm + ' غرفة)</div><div class="c"><b>' + on5 + '</b>آخر ٥ دقايق</div><div class="c"><b>' + (res[14] || 0) + '</b>زوار فريدين من البداية</div></div><table><tr><th>اليوم</th><th>الزيارات</th><th>زوار فريدين</th></tr>' + rows + '</table><p>بتتحدث لما تعمل ريفريش. الأونلاين = اتحرك آخر ٩٠ ثانية. العدّاد بدأ من أول نشر ده.</p></html>';
+    const html = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>إحصائيات لمّة</title><style>body{font-family:Cairo,system-ui,sans-serif;background:#fff3d6;color:#2b2140;margin:0;padding:16px;text-align:center}h1{margin:6px}.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:12px auto}.c{background:#fff;border:3px solid #2b2140;border-radius:16px;box-shadow:0 4px 0 #2b2140;padding:12px}.c b{display:block;font-size:34px}table{margin:12px auto;border-collapse:collapse;background:#fff;border:3px solid #2b2140;width:min(520px,100%)}td,th{border:2px solid #2b2140;padding:6px}th{background:#ffc83d}</style><h1>إحصائيات لمّة</h1><div class="g"><div class="c"><b>' + on + '</b>أونلاين دلوقتي</div><div class="c"><b>' + pl + '</b>لاعبين جوه غرف (' + rm + ' غرفة)</div><div class="c"><b>' + on5 + '</b>آخر ٥ دقايق</div><div class="c"><b>' + (res[14] || 0) + '</b>زوار فريدين من البداية</div><div class="c"><b>' + (res[15] || 0) + '</b>حسابات لاعبين (من الأول)</div><div class="c"><b>' + (res[16] || 0) + '</b>غرف اتعملت (' + (res[18] || 0) + ' النهارده)</div><div class="c"><b>' + (res[17] || 0) + '</b>ألعاب اتبدأت (' + (res[19] || 0) + ' النهارده)</div></div><table><tr><th>اليوم</th><th>الزيارات</th><th>زوار فريدين</th></tr>' + rows + '</table><p>بتتحدث لما تعمل ريفريش. الأونلاين = اتحرك آخر ٩٠ ثانية. الحسابات من أول يوم، أما الزوار والغرف والألعاب بتتعدّ من وقت نشر العدّاد.</p></html>';
     send(200, html);
   } catch (e) { console.log('stats err', e.message); send(500, 'db') }
 }
@@ -953,7 +954,7 @@ function msg(ws, m) {
   if (m.t === 'prof') { const r = ws.room, q = r && r.players[ws.pid]; if (q) applyProf(r, q, m); return }
   if (m.t === 'create' || m.t === 'join') {
     let room, p; const name = clean(m.name, 20) || 'لاعب';
-    if (m.t === 'create') { room = newRoom(); rooms[room.code] = room }
+    if (m.t === 'create') { room = newRoom(); rooms[room.code] = room; cnt('r') }
     else {
       room = rooms[clean(m.code)]; if (!room) return send(ws, { t: 'err', e: 'الكود ده مش موجود' });
       if (m.token && room.players[m.token]) p = room.players[m.token];
@@ -979,7 +980,7 @@ function msg(ws, m) {
   if (host && m.t === 'kick') { const q = room.players[m.id]; if (q && q.id !== p.id) { if (q.ws) send(q.ws, { t: 'kicked' }); const w = q.ws || {}; leaveRoom(room, q, w) } return }
   if (host && m.t === 'host') { const q = room.players[m.id]; if (q && !q.bot && q.ws) { room.host = q.id; sys(room, q.name + ' بقى الهوست 👑'); bcast(room) } return }
   if (host && m.t === 'tolobby' && room.phase !== 'lobby') { room.phase = 'lobby'; room.seats = []; room.sp = null; room.du = null; room.xo = null; room.lu = null; room.pend = null; for (const x of Object.values(room.players)) x.ready = false; bcast(room); return }
-  const startGame = () => { room.game === 'spy' ? startSpy(room) : room.game === 'duel' ? startDuel(room) : room.game === 'xo' ? xoStart(room) : room.game === 'ludo' ? luStart(room) : startRound(room) };
+  const startGame = () => { cnt('g'); room.game === 'spy' ? startSpy(room) : room.game === 'duel' ? startDuel(room) : room.game === 'xo' ? xoStart(room) : room.game === 'ludo' ? luStart(room) : startRound(room) };
   if (room.game === 'ludo' && room.lu && room.phase === 'ludo') {
     if (m.t === 'ldice') luRoll(room, p.id); else if (m.t === 'lmove') luMove(room, p.id, m.pi | 0); else if (m.t === 'lre' && host) luStart(room);
     return
