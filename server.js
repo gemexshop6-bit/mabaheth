@@ -237,6 +237,8 @@ async function statsPage(u, r) {
 }
 const srv = http.createServer((q, r) => {
   const u = q.url.split('?')[0];
+  if (u === '/robots.txt') { r.writeHead(200, { 'content-type': 'text/plain; charset=utf-8' }); r.end('User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /s/\nDisallow: /stats-setup\nSitemap: https://mabaheth.onrender.com/sitemap.xml\n'); return }
+  if (u === '/sitemap.xml') { r.writeHead(200, { 'content-type': 'application/xml; charset=utf-8' }); r.end('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://mabaheth.onrender.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url></urlset>\n'); return }
   if (u === '/t') { trackHit(q, r); return }
   if (u === '/stats-setup' || u.startsWith('/s/')) { statsPage(u, r); return }
   if (u.startsWith('/api/ph/')) { photo(q, r, u); return }
