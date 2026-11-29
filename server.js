@@ -206,8 +206,37 @@ function api(q, r, u) {
   if (q.method === 'GET') return run({ k: new URL(q.url, 'http://x').searchParams.get('k') }).catch(() => jr(r, 500, { e: 'db' }));
   let raw = ''; q.on('data', d => { raw += d; if (raw.length > (u === '/api/p/photo' ? 70000 : 8000)) q.destroy() }); q.on('end', () => { let b; try { b = JSON.parse(raw || '{}') } catch (e) { return jr(r, 400, { e: 'json' }) } run(b).catch(() => jr(r, 500, { e: 'db' })) })
 }
+
+/* ===== عدّاد الزوار (مجاني، على نفس قاعدة Upstash) ===== */
+const ONL = new Map();
+const cairoDay = (off) => new Date(Date.now() + 2 * 3600e3 - (off || 0) * 864e5).toISOString().slice(0, 10);
+function trackHit(q, r) {
+  const v = new URL(q.url, 'http://x').searchParams; const id = String(v.get('v') || ''), first = v.get('h') === '1';
+  r.writeHead(204, { 'cache-control': 'no-store' }); r.end();
+  if (!/^[\w-]{6,40}$/.test(id)) return;
+  if (ONL.size > 5000) { const c = Date.now() - 120000; for (const [k, t] of ONL) if (t < c) ONL.delete(k) }
+  ONL.set(id, Date.now());
+  if (first && UR) { const d = cairoDay(0); rc([['INCR', 'st:' + d + ':h'], ['SADD', 'st:' + d + ':u', id], ['EXPIRE', 'st:' + d + ':h', 7776000], ['EXPIRE', 'st:' + d + ':u', 7776000], ['SADD', 'st:all:u', id]]).catch(() => { }) }
+}
+async function statsPage(u, r) {
+  const send = (c, b, t) => { r.writeHead(c, { 'content-type': (t || 'text/html') + '; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' }); r.end(b) };
+  try {
+    const [k] = await rc([['GET', 'st:key']]);
+    if (u === '/stats-setup') { if (k) return send(404, 'no'); const nk = Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 12); const [g] = await rc([['SET', 'st:key', nk, 'NX']]); if (g !== 'OK') return send(404, 'no'); return send(200, nk, 'text/plain') }
+    if (!k || u !== '/s/' + k) return send(404, 'no');
+    const days = []; for (let i = 0; i < 7; i++) days.push(cairoDay(i));
+    const res = await rc([...days.map(d => ['GET', 'st:' + d + ':h']), ...days.map(d => ['SCARD', 'st:' + d + ':u']), ['SCARD', 'st:all:u']]);
+    const now = Date.now(); let on = 0, on5 = 0; for (const t of ONL.values()) { if (now - t < 90000) on++; if (now - t < 300000) on5++ }
+    let pl = 0, rm = 0; for (const x of Object.values(rooms)) { rm++; pl += Object.values(x.players).filter(p => !p.bot && p.ws).length }
+    const rows = days.map((d, i) => '<tr><td>' + d + (i === 0 ? ' (النهارده)' : '') + '</td><td>' + (res[i] || 0) + '</td><td>' + (res[7 + i] || 0) + '</td></tr>').join('');
+    const html = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>إحصائيات لمّة</title><style>body{font-family:Cairo,system-ui,sans-serif;background:#fff3d6;color:#2b2140;margin:0;padding:16px;text-align:center}h1{margin:6px}.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:12px auto}.c{background:#fff;border:3px solid #2b2140;border-radius:16px;box-shadow:0 4px 0 #2b2140;padding:12px}.c b{display:block;font-size:34px}table{margin:12px auto;border-collapse:collapse;background:#fff;border:3px solid #2b2140;width:min(520px,100%)}td,th{border:2px solid #2b2140;padding:6px}th{background:#ffc83d}</style><h1>إحصائيات لمّة</h1><div class="g"><div class="c"><b>' + on + '</b>أونلاين دلوقتي</div><div class="c"><b>' + pl + '</b>لاعبين جوه غرف (' + rm + ' غرفة)</div><div class="c"><b>' + on5 + '</b>آخر ٥ دقايق</div><div class="c"><b>' + (res[14] || 0) + '</b>زوار فريدين من البداية</div></div><table><tr><th>اليوم</th><th>الزيارات</th><th>زوار فريدين</th></tr>' + rows + '</table><p>بتتحدث لما تعمل ريفريش. الأونلاين = اتحرك آخر ٩٠ ثانية. العدّاد بدأ من أول نشر ده.</p></html>';
+    send(200, html);
+  } catch (e) { console.log('stats err', e.message); send(500, 'db') }
+}
 const srv = http.createServer((q, r) => {
   const u = q.url.split('?')[0];
+  if (u === '/t') { trackHit(q, r); return }
+  if (u === '/stats-setup' || u.startsWith('/s/')) { statsPage(u, r); return }
   if (u.startsWith('/api/ph/')) { photo(q, r, u); return }
   if (u.startsWith('/api/')) { api(q, r, u); return }
   if (u === '/health') { r.end('ok'); return }
